@@ -1,0 +1,23 @@
+{
+  "name": "2027 東京冬日冒險",
+  "short_name": "東京冬日旅",
+  "description": "2027/01/20–01/27 麻糬旅人兔東京冬日互動旅遊地圖",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#D8EEFF",
+  "theme_color": "#B4D0F2",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
