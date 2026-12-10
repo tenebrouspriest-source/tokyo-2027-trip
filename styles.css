@@ -47,7 +47,7 @@ body {
   color: var(--ro-ink);
   background: radial-gradient(circle at top center, rgba(210, 234, 255, 0.9), rgba(168, 206, 152, 0.72));
   min-height: 100dvh;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: none;
   letter-spacing: 0.02em;
 }

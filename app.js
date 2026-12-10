@@ -813,15 +813,24 @@
     bubbleTimer = setTimeout(() => walkerBubble.classList.remove("show"), ms);
   }
 
-  function scrollToMapY(svgY, instant = false) {
+  function getMaxScrollY() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function getDocYForSvgY(svgY) {
     const stageRect = mapStage.getBoundingClientRect();
     const scale = stageRect.height / totalMapHeight;
-    const targetDocY = window.scrollY + stageRect.top + svgY * scale - window.innerHeight * 0.46;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    window.scrollTo({
-      top: Math.max(0, Math.min(maxScroll, targetDocY)),
-      behavior: instant ? "instant" : "smooth"
-    });
+    return window.scrollY + stageRect.top + svgY * scale;
+  }
+
+  function scrollToMapY(svgY, instant = false) {
+    const targetDocY = getDocYForSvgY(svgY) - window.innerHeight * 0.46;
+    const clamped = Math.max(0, Math.min(getMaxScrollY(), targetDocY));
+    if (instant) {
+      window.scrollTo(0, Math.round(clamped));
+    } else {
+      window.scrollTo({ top: Math.round(clamped), behavior: "smooth" });
+    }
   }
 
   function getSpotPhotos(spot) {
@@ -909,16 +918,12 @@
         lastTrailLen = currentRoadLen;
       }
 
-      // Smooth 60fps RPG camera tracking (uses behavior:"instant" per frame so CSS smooth scroll never stalls it!)
-      const stageRect = mapStage.getBoundingClientRect();
-      const scale = stageRect.height / totalMapHeight;
-      const walkerDocY = window.scrollY + stageRect.top + pt.y * scale;
-      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-      const desiredScrollY = Math.max(0, Math.min(maxScroll, walkerDocY - window.innerHeight * 0.46));
+      // Smooth 60fps RPG camera tracking using universal 2-arg window.scrollTo(0, y)
+      const walkerDocY = getDocYForSvgY(pt.y);
+      const desiredScrollY = Math.max(0, Math.min(getMaxScrollY(), walkerDocY - window.innerHeight * 0.46));
       const deltaY = desiredScrollY - window.scrollY;
-      if (Math.abs(deltaY) > 1.5) {
-        const nextY = window.scrollY + deltaY * 0.16;
-        window.scrollTo({ top: nextY, behavior: "instant" });
+      if (Math.abs(deltaY) > 1) {
+        window.scrollTo(0, Math.round(window.scrollY + deltaY * 0.28));
       }
 
       if (progress < 1) {
@@ -927,8 +932,8 @@
         walkRafId = null;
         isWalking = false;
         currentSpotIndex = targetIndex;
-        // Snap camera cleanly onto the arrived destination so bunny is always centered in view!
-        scrollToMapY(targetNode.y, false);
+        // Center camera directly on the arrived destination so bunny is guaranteed in view!
+        scrollToMapY(targetNode.y, true);
         // Hop out of the vehicle back into our cute standing mochi bunny upon arrival!
         walker.dataset.mode = "walk";
         walker.classList.remove("is-walking");
