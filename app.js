@@ -25,8 +25,13 @@
   const spotModal = document.getElementById("spotModal");
   const modalWindowTitle = document.getElementById("modalWindowTitle");
   const closeModalBtn = document.getElementById("closeModalBtn");
+  const modalPhotoBox = document.getElementById("modalPhotoBox");
   const modalPhoto = document.getElementById("modalPhoto");
   const modalPhotoBadges = document.getElementById("modalPhotoBadges");
+  const photoPrevBtn = document.getElementById("photoPrevBtn");
+  const photoNextBtn = document.getElementById("photoNextBtn");
+  const photoDots = document.getElementById("photoDots");
+  const photoCounter = document.getElementById("photoCounter");
   const visitedToggleBtn = document.getElementById("visitedToggleBtn");
   const modalDayChip = document.getElementById("modalDayChip");
   const modalTimeChip = document.getElementById("modalTimeChip");
@@ -60,6 +65,10 @@
   let visitedSet = loadVisited();
   let currentSpotIndex = 0;
   let activeModalIndex = 0;
+  let activePhotos = [];
+  let activePhotoIdx = 0;
+  let photoLoadToken = 0;
+  const preloadedUrls = new Set();
   let totalMapHeight = 1000;
   let roadPathEl = null;
   let progressPathEl = null;
@@ -814,6 +823,28 @@
     });
   }
 
+  function getSpotPhotos(spot) {
+    if (!spot) return [];
+    if (Array.isArray(spot.photos) && spot.photos.length) return spot.photos;
+    return spot.photo ? [spot.photo] : [];
+  }
+
+  function preloadUrl(url) {
+    if (!url || preloadedUrls.has(url)) return;
+    preloadedUrls.add(url);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+  }
+
+  function preloadAroundIndex(idx) {
+    const offsets = [0, 1, -1, 2];
+    offsets.forEach((off) => {
+      const s = spots[idx + off];
+      if (s) getSpotPhotos(s).forEach(preloadUrl);
+    });
+  }
+
   function handleNodeTap(targetIndex, openAfter = true) {
     if (walkRafId) {
       cancelAnimationFrame(walkRafId);
@@ -822,6 +853,9 @@
 
     const targetNode = nodeLayout[targetIndex];
     if (!targetNode) return;
+
+    // Preload target spot + neighbor photos IMMEDIATELY while the bunny travels!
+    preloadAroundIndex(targetIndex);
 
     if (targetIndex === currentSpotIndex && !isWalking) {
       if (openAfter) openSpotModal(targetIndex);
@@ -908,22 +942,84 @@
   }
 
   // ==================== 4. RO NPC DIALOGUE INFO CARD MODAL ====================
+  function renderModalPhoto(spot, photoIdx) {
+    const url = activePhotos[photoIdx] || spot.photo;
+    const token = ++photoLoadToken;
+
+    // Fit & background styling (e.g. square Chiikawa posters use contain so nothing crops!)
+    const useContain = spot.photoFit === "contain";
+    modalPhoto.classList.toggle("fit-contain", useContain);
+    modalPhotoBox.style.backgroundColor = useContain && spot.photoBg ? spot.photoBg : "";
+
+    // Immediately hide stale image and show clean loading shimmer until new photo is ready
+    modalPhoto.classList.add("is-fading");
+    modalPhotoBox.classList.add("is-loading");
+
+    const loader = new Image();
+    loader.decoding = "async";
+    loader.onload = () => {
+      if (token !== photoLoadToken) return;
+      modalPhoto.src = url;
+      modalPhoto.alt = spot.name;
+      modalPhotoBox.classList.remove("is-loading");
+      modalPhoto.classList.remove("is-fading");
+    };
+    loader.onerror = () => {
+      if (token !== photoLoadToken) return;
+      modalPhoto.src = "assets/deco/ro-prontera.png";
+      modalPhotoBox.classList.remove("is-loading");
+      modalPhoto.classList.remove("is-fading");
+    };
+    loader.src = url;
+
+    // Update carousel controls
+    const multi = activePhotos.length > 1;
+    photoPrevBtn.classList.toggle("hidden", !multi);
+    photoNextBtn.classList.toggle("hidden", !multi);
+    photoDots.classList.toggle("hidden", !multi);
+    photoCounter.classList.toggle("hidden", !multi);
+
+    if (multi) {
+      photoCounter.textContent = `${photoIdx + 1} / ${activePhotos.length}`;
+      photoDots.innerHTML = activePhotos
+        .map(
+          (_, i) =>
+            `<button type="button" class="photo-dot ${i === photoIdx ? "active" : ""}" data-pidx="${i}" aria-label="第 ${i + 1} 張照片"></button>`
+        )
+        .join("");
+      photoDots.querySelectorAll(".photo-dot").forEach((dot) => {
+        dot.addEventListener("click", () => {
+          activePhotoIdx = Number(dot.dataset.pidx);
+          renderModalPhoto(spot, activePhotoIdx);
+        });
+      });
+    }
+  }
+
+  function stepModalPhoto(delta) {
+    if (activePhotos.length <= 1) return;
+    const spot = spots[activeModalIndex];
+    if (!spot) return;
+    activePhotoIdx = (activePhotoIdx + delta + activePhotos.length) % activePhotos.length;
+    renderModalPhoto(spot, activePhotoIdx);
+  }
+
   function openSpotModal(index) {
     const spot = spots[index];
     if (!spot) return;
     activeModalIndex = index;
     const dayObj = dayById[spot.day];
 
+    // Preload current + adjacent spots so Prev/Next switches photos instantaneously!
+    preloadAroundIndex(index);
+
     if (modalWindowTitle) {
       modalWindowTitle.textContent = `[ NPC 導覽 ] ${dayObj.shortZone} — ${spot.shortName}`;
     }
 
-    modalPhoto.alt = spot.name;
-    modalPhoto.src = spot.photo;
-    modalPhoto.onerror = () => {
-      modalPhoto.onerror = null;
-      modalPhoto.src = "assets/deco/ro-prontera.png";
-    };
+    activePhotos = getSpotPhotos(spot);
+    activePhotoIdx = 0;
+    renderModalPhoto(spot, 0);
 
     const badges = [];
     if (spot.booked) badges.push(`<span class="photo-pill booked">★ 已預約</span>`);
@@ -1189,6 +1285,7 @@
     prevSpotBtn.addEventListener("click", () => {
       if (activeModalIndex > 0) {
         const nextIdx = activeModalIndex - 1;
+        preloadAroundIndex(nextIdx);
         closeSpotModal();
         handleNodeTap(nextIdx, true);
       }
@@ -1197,10 +1294,32 @@
     nextSpotBtn.addEventListener("click", () => {
       if (activeModalIndex < spots.length - 1) {
         const nextIdx = activeModalIndex + 1;
+        preloadAroundIndex(nextIdx);
         closeSpotModal();
         handleNodeTap(nextIdx, true);
       }
     });
+
+    // Multi-photo carousel arrows & mobile touch swipe
+    photoPrevBtn.addEventListener("click", () => stepModalPhoto(-1));
+    photoNextBtn.addEventListener("click", () => stepModalPhoto(1));
+    let touchStartX = 0;
+    modalPhotoBox.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      },
+      { passive: true }
+    );
+    modalPhotoBox.addEventListener(
+      "touchend",
+      (e) => {
+        if (activePhotos.length <= 1 || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 36) stepModalPhoto(dx < 0 ? 1 : -1);
+      },
+      { passive: true }
+    );
 
     coupleBtn.addEventListener("click", openWelcome);
     startJourneyBtn.addEventListener("click", closeWelcome);
@@ -1268,6 +1387,9 @@
       currentSpotIndex = 0;
       currentRoadLen = nodeLayout[0].roadLen;
       placeWalkerAtLength(currentRoadLen);
+      // Warm-preload Day 1 photos gently in background
+      preloadAroundIndex(0);
+      preloadAroundIndex(2);
     }
 
     let seen = false;

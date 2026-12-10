@@ -85,7 +85,7 @@
               <!-- MODE 1: WALK / IDLE — Articulated Mochi Bunny -->
               <svg class="walker-art art-walk bunny-svg" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
                 <g class="bunny-tail">
-                  <circle cx="38" cy="108" r="10.5" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.5"/>
+                  <circle cx="43.5" cy="112" r="5.2" fill="#FFFFFF" stroke="#4A2E20" stroke-width="3.6"/>
                 </g>
                 <g class="bunny-leg bunny-leg-back">
                   <path d="M51 114 C48 125, 48 135, 56 136 C64 137, 67 128, 65 115 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -300,11 +300,15 @@
       </div>
 
       <div class="ro-modal-scroll">
-        <!-- Upper Half: Real Attraction Photo -->
+        <!-- Upper Half: Real Attraction Photo(s) with Multi-Photo Carousel & Instant Swap -->
         <div class="ro-photo-frame">
-          <div class="photo-box">
-            <img id="modalPhoto" src="" alt="" class="modal-photo" loading="eager" />
+          <div class="photo-box" id="modalPhotoBox">
+            <img id="modalPhoto" src="" alt="" class="modal-photo" loading="eager" decoding="async" />
             <div class="photo-badges" id="modalPhotoBadges"></div>
+            <button id="photoPrevBtn" class="photo-nav photo-prev hidden" type="button" aria-label="上一張照片">‹</button>
+            <button id="photoNextBtn" class="photo-nav photo-next hidden" type="button" aria-label="下一張照片">›</button>
+            <div id="photoDots" class="photo-dots hidden" aria-label="切換照片"></div>
+            <span id="photoCounter" class="photo-counter hidden">1 / 2</span>
             <button id="visitedToggleBtn" class="stamp-btn" type="button">
               <span class="stamp-icon">★</span>
               <span class="stamp-text">打卡</span>
@@ -363,7 +367,7 @@
         <div class="bunny-rig welcome-bunny-rig">
           <svg class="welcome-bunny-svg" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="麻糬旅人兔">
             <g class="bunny-tail">
-              <circle cx="38" cy="108" r="10.5" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.5"/>
+              <circle cx="43.5" cy="112" r="5.2" fill="#FFFFFF" stroke="#4A2E20" stroke-width="3.6"/>
             </g>
             <g class="bunny-leg bunny-leg-back">
               <path d="M51 114 C48 125, 48 135, 56 136 C64 137, 67 128, 65 115 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
