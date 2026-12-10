@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#B4D0F2" />
+  <title>RO 東京冬日冒險 Online 🐰 麻糬兔兔互動旅遊地圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle winter snowfall layer -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main mobile-first RO app shell -->
+  <div class="app-shell">
+    <!-- Classic RO Basic Info HUD Window -->
+    <header class="top-hud">
+      <div class="ro-hud-titlebar">
+        <span class="ro-dot"></span>
+        <span class="ro-hud-title">Ragnarok Online — 2027 東京冬日遠征</span>
+        <span class="ro-hud-dates">01/20–01/27</span>
+      </div>
+
+      <div class="hud-body">
+        <button id="coupleBtn" class="ro-char-box" type="button" aria-label="查看旅伴兔兔與飯店資訊">
+          <div class="ro-avatar-frame">
+            <!-- Mini Mochi Bunny Avatar -->
+            <svg class="mini-bunny-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M36 33 C32 14, 44 10, 47 29" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M55 29 C58 10, 70 14, 65 33" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 68 C21 44, 32 29, 50 29 C68 29, 79 44, 76 68 C74 84, 64 90, 50 90 C36 90, 26 84, 24 68 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="36" cy="59" rx="6" ry="3.8" fill="#F9AEBE" opacity="0.85"/>
+              <ellipse cx="64" cy="59" rx="6" ry="3.8" fill="#F9AEBE" opacity="0.85"/>
+              <circle cx="43" cy="51" r="3.4" fill="#3D2418"/>
+              <circle cx="57" cy="51" r="3.4" fill="#3D2418"/>
+              <path d="M45 58 Q47.5 62 50 58.5 Q52.5 62 55 58" fill="none" stroke="#4A2E20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="ro-char-stats">
+            <div class="ro-char-name">麻糬旅人兔 <span class="ro-lv">Lv.2027</span></div>
+            <div class="ro-exp-row">
+              <span class="ro-bar-label">EXP</span>
+              <div class="ro-bar-track">
+                <div class="ro-bar-fill" id="expBarFill" style="width: 2%"></div>
+              </div>
+              <span class="ro-bar-num" id="progressCount">0/55</span>
+            </div>
+          </div>
+        </button>
+
+        <button id="listToggleBtn" class="ro-mini-btn" type="button" aria-label="任務行程清單" title="8天行程總覽">
+          <span>📋</span>
+          <span>任務</span>
+        </button>
+      </div>
+
+      <!-- Classic RO Map Warp Ribbon (Day 1 ~ Day 8) -->
+      <nav class="day-bar" id="dayBar" aria-label="每日地圖傳送點"></nav>
+    </header>
+
+    <!-- Winding RO Field & Town Adventure Map Stage -->
+    <main class="map-viewport" id="mapViewport">
+      <div class="map-stage" id="mapStage">
+        <!-- SVG Layer: RO town/field biomes, isometric tiles, warp portals, cobblestone path -->
+        <svg id="mapSvg" class="map-svg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMin meet"></svg>
+
+        <!-- Decorations Layer (Isometric RO Stickers & Wooden Map Signboards) -->
+        <div id="decoLayer" class="deco-layer" aria-hidden="true"></div>
+
+        <!-- Fading Rabbit Footprints Layer (under the walker, over the road!) -->
+        <div id="sparkleLayer" class="sparkle-layer" aria-hidden="true"></div>
+
+        <!-- Clickable Attraction Nodes Layer -->
+        <div id="nodesLayer" class="nodes-layer"></div>
+
+        <!-- Animated Articulated Mochi Bunny + Mode-Aware Transport Vehicles (Walk / Train / Bus / Taxi / Plane) -->
+        <div id="walker" class="walker" data-mode="walk" role="img" aria-label="會依交通方式切換移動動畫的麻糬兔子">
+          <div class="walker-bubble" id="walkerBubble">/lv 出發囉！</div>
+          <div class="walker-body">
+            <div class="bunny-rig" id="walkerRig">
+              <!-- MODE 1: WALK / IDLE — Articulated Mochi Bunny -->
+              <svg class="walker-art art-walk bunny-svg" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg">
+                <g class="bunny-tail">
+                  <circle cx="38" cy="108" r="10.5" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.5"/>
+                </g>
+                <g class="bunny-leg bunny-leg-back">
+                  <path d="M51 114 C48 125, 48 135, 56 136 C64 137, 67 128, 65 115 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <g class="bunny-arm bunny-arm-back">
+                  <path d="M42 82 C31 87, 27 97, 34 102 C40 106, 48 99, 50 89 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <g class="bunny-leg bunny-leg-front">
+                  <path d="M76 114 C75 126, 78 136, 86 136 C94 136, 95 125, 90 113 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <g class="bunny-torso">
+                  <g class="bunny-ear bunny-ear-left">
+                    <path d="M51 44 C46 19, 61 14, 65 39" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g class="bunny-ear bunny-ear-right">
+                    <path d="M75 39 C79 14, 94 19, 89 44" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <path d="M42 74 C40 50, 52 36, 70 36 C88 36, 100 50, 98 74 C103 95, 100 119, 70 120 C40 119, 37 95, 42 74 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linejoin="round"/>
+                  <ellipse cx="54" cy="69" rx="6.8" ry="4.2" fill="#F9A8BC" opacity="0.82"/>
+                  <ellipse cx="86" cy="69" rx="6.8" ry="4.2" fill="#F9A8BC" opacity="0.82"/>
+                  <g class="bunny-face-idle">
+                    <circle class="bunny-eye" cx="62" cy="61" r="3.6" fill="#3D2418"/>
+                    <circle class="bunny-eye" cx="78" cy="61" r="3.6" fill="#3D2418"/>
+                    <path d="M64.5 68 Q67.3 72.2 70 68.5 Q72.7 72.2 75.5 68" fill="none" stroke="#4A2E20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                  <g class="bunny-face-walk">
+                    <circle cx="62" cy="60.5" r="3.8" fill="#3D2418"/>
+                    <circle cx="60.8" cy="59.3" r="1.2" fill="#FFFFFF"/>
+                    <circle cx="78" cy="60.5" r="3.8" fill="#3D2418"/>
+                    <circle cx="76.8" cy="59.3" r="1.2" fill="#FFFFFF"/>
+                    <path d="M65 67.5 Q70 76.5 75 67.5 Z" fill="#F27D92" stroke="#4A2E20" stroke-width="2.6" stroke-linejoin="round"/>
+                  </g>
+                  <g class="bunny-arm bunny-arm-front">
+                    <path d="M96 81 C107 87, 110 97, 103 102 C97 106, 90 99, 89 89 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </g>
+              </svg>
+
+              <!-- MODE 2: TRAIN — Bunny riding a Cute Tokyo JR/Metro Train (facing right) -->
+              <svg class="walker-art art-train vehicle-svg" viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg">
+                <g class="vehicle-chassis">
+                  <!-- Pantograph on roof -->
+                  <path d="M44 46 L56 32 L44 22 L64 22" fill="none" stroke="#4A2E20" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <!-- Bunny peeking happily out of roof hatch! -->
+                  <g class="rider-bunny">
+                    <path d="M84 36 C81 18, 92 15, 95 33" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.2" stroke-linecap="round"/>
+                    <path d="M101 33 C104 15, 115 18, 112 36" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.2" stroke-linecap="round"/>
+                    <path d="M77 54 C76 37, 85 30, 98 30 C111 30, 120 37, 119 54 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.2" stroke-linejoin="round"/>
+                    <ellipse cx="87" cy="48" rx="4.5" ry="2.8" fill="#F9A8BC"/>
+                    <ellipse cx="109" cy="48" rx="4.5" ry="2.8" fill="#F9A8BC"/>
+                    <circle cx="93" cy="43" r="2.7" fill="#3D2418"/>
+                    <circle cx="104" cy="43" r="2.7" fill="#3D2418"/>
+                    <path d="M95 48 Q98.5 53 102 48 Z" fill="#F27D92" stroke="#4A2E20" stroke-width="2"/>
+                  </g>
+                  <!-- Main silver-white Tokyo Train Car Body -->
+                  <path d="M18 52 C18 44, 24 42, 32 42 L134 42 C146 42, 156 54, 158 74 L158 98 C158 104, 152 106, 146 106 L24 106 C19 106, 18 102, 18 96 Z" fill="#F6FAFE" stroke="#4A2E20" stroke-width="4.5" stroke-linejoin="round"/>
+                  <!-- Yamanote Mint-Green Stripe -->
+                  <path d="M20 79 L156 79 L156 91 L20 91 Z" fill="#78C864"/>
+                  <!-- Windows -->
+                  <rect x="29" y="52" width="26" height="21" rx="5" fill="#BFE4FF" stroke="#4A2E20" stroke-width="3.2"/>
+                  <rect x="63" y="52" width="26" height="21" rx="5" fill="#BFE4FF" stroke="#4A2E20" stroke-width="3.2"/>
+                  <rect x="97" y="52" width="24" height="21" rx="5" fill="#BFE4FF" stroke="#4A2E20" stroke-width="3.2"/>
+                  <path d="M129 52 L144 52 C148 52, 152 62, 152 73 L129 73 Z" fill="#BFE4FF" stroke="#4A2E20" stroke-width="3.2" stroke-linejoin="round"/>
+                  <!-- Headlight -->
+                  <circle cx="151" cy="96" r="5" fill="#FFE67A" stroke="#4A2E20" stroke-width="2.5"/>
+                </g>
+                <!-- Spinning Wheels -->
+                <g class="wheel w1"><circle cx="44" cy="109" r="11" fill="#5D483E" stroke="#4A2E20" stroke-width="3.8"/><circle cx="44" cy="109" r="4" fill="#E8D8C8"/><line x1="44" y1="100" x2="44" y2="118" stroke="#E8D8C8" stroke-width="2"/></g>
+                <g class="wheel w2"><circle cx="88" cy="109" r="11" fill="#5D483E" stroke="#4A2E20" stroke-width="3.8"/><circle cx="88" cy="109" r="4" fill="#E8D8C8"/><line x1="88" y1="100" x2="88" y2="118" stroke="#E8D8C8" stroke-width="2"/></g>
+                <g class="wheel w3"><circle cx="132" cy="109" r="11" fill="#5D483E" stroke="#4A2E20" stroke-width="3.8"/><circle cx="132" cy="109" r="4" fill="#E8D8C8"/><line x1="132" y1="100" x2="132" y2="118" stroke="#E8D8C8" stroke-width="2"/></g>
+              </svg>
+
+              <!-- MODE 3: BUS — Bunny riding a Cute Japanese Tour Bus (facing right) -->
+              <svg class="walker-art art-bus vehicle-svg" viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg">
+                <g class="vehicle-chassis">
+                  <!-- Bus Body (Warm Cream & Pastel Coral Tour Bus) -->
+                  <rect x="16" y="34" width="138" height="72" rx="14" fill="#FFF7E4" stroke="#4A2E20" stroke-width="4.5"/>
+                  <path d="M18 78 L152 78 L152 96 C152 102, 147 104, 141 104 L29 104 C22 104, 18 101, 18 95 Z" fill="#F58D8D"/>
+                  <!-- Side Windows -->
+                  <rect x="27" y="45" width="32" height="27" rx="6" fill="#CBEAFF" stroke="#4A2E20" stroke-width="3.2"/>
+                  <rect x="66" y="45" width="40" height="27" rx="6" fill="#CBEAFF" stroke="#4A2E20" stroke-width="3.2"/>
+                  <rect x="113" y="45" width="31" height="27" rx="6" fill="#CBEAFF" stroke="#4A2E20" stroke-width="3.2"/>
+                  <!-- Bunny smiling inside the center tour bus window! -->
+                  <g class="rider-bunny">
+                    <path d="M78 55 C76 44, 83 43, 84 53" fill="#FFFFFF" stroke="#4A2E20" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M89 53 C90 43, 97 44, 95 55" fill="#FFFFFF" stroke="#4A2E20" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M73 71 C73 56, 79 51, 86.5 51 C94 51, 100 56, 100 71 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="3.2"/>
+                    <ellipse cx="79" cy="65" rx="3.4" ry="2.2" fill="#F9A8BC"/>
+                    <ellipse cx="94" cy="65" rx="3.4" ry="2.2" fill="#F9A8BC"/>
+                    <circle cx="83" cy="61" r="2.2" fill="#3D2418"/>
+                    <circle cx="90" cy="61" r="2.2" fill="#3D2418"/>
+                    <path d="M84 65 Q86.5 69 89 65 Z" fill="#F27D92" stroke="#4A2E20" stroke-width="1.6"/>
+                  </g>
+                  <!-- Headlight & Tail Light -->
+                  <circle cx="147" cy="91" r="5" fill="#FFE67A" stroke="#4A2E20" stroke-width="2.5"/>
+                  <rect x="18" y="86" width="6" height="10" rx="2" fill="#E04E5C" stroke="#4A2E20" stroke-width="2"/>
+                </g>
+                <!-- Spinning Wheels -->
+                <g class="wheel w1"><circle cx="48" cy="107" r="13" fill="#4F3D34" stroke="#4A2E20" stroke-width="4"/><circle cx="48" cy="107" r="5" fill="#FFF3D9"/><line x1="48" y1="97" x2="48" y2="117" stroke="#FFF3D9" stroke-width="2"/></g>
+                <g class="wheel w3"><circle cx="124" cy="107" r="13" fill="#4F3D34" stroke="#4A2E20" stroke-width="4"/><circle cx="124" cy="107" r="5" fill="#FFF3D9"/><line x1="124" y1="97" x2="124" y2="117" stroke="#FFF3D9" stroke-width="2"/></g>
+              </svg>
+
+              <!-- MODE 4: TAXI — Bunny riding a Cute Tokyo Retro Taxi (facing right) -->
+              <svg class="walker-art art-taxi vehicle-svg" viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg">
+                <g class="vehicle-chassis">
+                  <!-- Glowing TAXI Roof Sign -->
+                  <rect x="68" y="25" width="32" height="13" rx="5" fill="#FFE26A" stroke="#4A2E20" stroke-width="3.2"/>
+                  <circle cx="84" cy="31.5" r="3" fill="#E8534A"/>
+                  <!-- Taxi Cabin & Hood (Classic Tokyo Warm Yellow + Green Stripe) -->
+                  <path d="M22 72 L36 70 L50 40 C53 36, 58 35, 65 35 L108 35 C115 35, 119 38, 123 44 L135 68 L150 71 C156 72, 159 77, 159 84 L159 99 C159 104, 155 106, 149 106 L25 106 C20 106, 17 102, 17 97 L17 82 C17 76, 19 73, 22 72 Z" fill="#FFD966" stroke="#4A2E20" stroke-width="4.5" stroke-linejoin="round"/>
+                  <rect x="19" y="84" width="138" height="9" fill="#5BB36C"/>
+                  <!-- Windows -->
+                  <path d="M54 44 L82 44 L82 68 L44 68 Z" fill="#D2EEFF" stroke="#4A2E20" stroke-width="3.2" stroke-linejoin="round"/>
+                  <path d="M89 44 L115 44 L126 68 L89 68 Z" fill="#D2EEFF" stroke="#4A2E20" stroke-width="3.2" stroke-linejoin="round"/>
+                  <!-- Bunny smiling inside back/front taxi window -->
+                  <g class="rider-bunny">
+                    <path d="M60 54 C58 45, 64 44, 65 52" fill="#FFFFFF" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M69 52 C70 44, 76 45, 74 54" fill="#FFFFFF" stroke="#4A2E20" stroke-width="2.8" stroke-linecap="round"/>
+                    <path d="M55 67 C55 55, 60 51, 67 51 C74 51, 79 55, 79 67 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="3"/>
+                    <ellipse cx="61" cy="63" rx="3" ry="2" fill="#F9A8BC"/>
+                    <ellipse cx="73" cy="63" rx="3" ry="2" fill="#F9A8BC"/>
+                    <circle cx="64.5" cy="59" r="2" fill="#3D2418"/>
+                    <circle cx="70.5" cy="59" r="2" fill="#3D2418"/>
+                    <path d="M65.5 63 Q67.5 66.5 69.5 63" fill="none" stroke="#4A2E20" stroke-width="2" stroke-linecap="round"/>
+                  </g>
+                  <!-- Headlight -->
+                  <circle cx="151" cy="83" r="5" fill="#FFF7B8" stroke="#4A2E20" stroke-width="2.5"/>
+                </g>
+                <!-- Spinning Wheels -->
+                <g class="wheel w1"><circle cx="48" cy="107" r="13" fill="#4F3D34" stroke="#4A2E20" stroke-width="4"/><circle cx="48" cy="107" r="5" fill="#FFF3D9"/><line x1="48" y1="97" x2="48" y2="117" stroke="#FFF3D9" stroke-width="2"/></g>
+                <g class="wheel w3"><circle cx="128" cy="107" r="13" fill="#4F3D34" stroke="#4A2E20" stroke-width="4"/><circle cx="128" cy="107" r="5" fill="#FFF3D9"/><line x1="128" y1="97" x2="128" y2="117" stroke="#FFF3D9" stroke-width="2"/></g>
+              </svg>
+
+              <!-- MODE 5: PLANE — Bunny flying a Cute Pastel Airplane (facing right) -->
+              <svg class="walker-art art-plane vehicle-svg" viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg">
+                <g class="plane-body">
+                  <!-- Tail fin -->
+                  <path d="M24 62 L14 34 L36 34 L46 62 Z" fill="#6BB6F5" stroke="#4A2E20" stroke-width="4.2" stroke-linejoin="round"/>
+                  <!-- Bunny Pilot sitting proudly in the cockpit! -->
+                  <g class="rider-bunny">
+                    <path d="M74 44 C71 26, 82 23, 85 41" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M91 41 C94 23, 105 26, 102 44" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4" stroke-linecap="round"/>
+                    <path d="M68 62 C67 45, 76 38, 88 38 C100 38, 109 45, 108 62 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4"/>
+                    <ellipse cx="78" cy="56" rx="4.2" ry="2.6" fill="#F9A8BC"/>
+                    <ellipse cx="98" cy="56" rx="4.2" ry="2.6" fill="#F9A8BC"/>
+                    <circle cx="83" cy="51" r="2.6" fill="#3D2418"/>
+                    <circle cx="94" cy="51" r="2.6" fill="#3D2418"/>
+                    <path d="M85 56 Q88.5 60 92 56 Z" fill="#F27D92" stroke="#4A2E20" stroke-width="1.8"/>
+                  </g>
+                  <!-- Fuselage -->
+                  <path d="M22 66 C22 57, 34 55, 54 55 L132 55 C148 55, 156 64, 156 75 C156 86, 146 93, 130 93 L46 93 C30 93, 22 83, 22 66 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.5"/>
+                  <path d="M26 76 L154 76 L151 84 L32 84 Z" fill="#6BB6F5"/>
+                  <!-- Front Wing -->
+                  <path d="M74 75 L108 75 L96 102 L68 102 Z" fill="#9BD1FC" stroke="#4A2E20" stroke-width="4" stroke-linejoin="round"/>
+                  <!-- Spinning Propeller -->
+                  <g class="plane-prop">
+                    <ellipse cx="160" cy="74" rx="4" ry="20" fill="#FFE082" stroke="#4A2E20" stroke-width="2.8"/>
+                  </g>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <div class="walker-shadow"></div>
+        </div>
+      </div>
+
+      <!-- RO Quest Complete Footer -->
+      <footer class="map-footer">
+        <div class="ro-window footer-window">
+          <div class="ro-win-bar">
+            <span class="ro-dot"></span>
+            <span class="ro-win-title">QUEST CLEAR — 遠征完成</span>
+          </div>
+          <div class="ro-win-body footer-body">
+            <svg class="footer-avatar" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M36 33 C32 14, 44 10, 47 29" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M55 29 C58 10, 70 14, 65 33" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M24 68 C21 44, 32 29, 50 29 C68 29, 79 44, 76 68 C74 84, 64 90, 50 90 C36 90, 26 84, 24 68 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="36" cy="59" rx="6" ry="3.8" fill="#F9AEBE" opacity="0.85"/>
+              <ellipse cx="64" cy="59" rx="6" ry="3.8" fill="#F9AEBE" opacity="0.85"/>
+              <path d="M39 51 Q43 46 47 51" fill="none" stroke="#3D2418" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M53 51 Q57 46 61 51" fill="none" stroke="#3D2418" stroke-width="3.6" stroke-linecap="round"/>
+              <path d="M45 58 Q50 67 55 58 Z" fill="#F27D92" stroke="#4A2E20" stroke-width="2.6" stroke-linejoin="round"/>
+            </svg>
+            <div class="footer-text">
+              <strong>2027 東京冬日遠征完賽！</strong>
+              <p>搭上星宇飛空艇平安返抵台灣 · 戰利品滿倉 ✈️❄️</p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Floating RO Quick Controls -->
+    <button id="locateBtn" class="ro-fab fab-locate" type="button" aria-label="回到兔子位置" title="回到目前兔子位置">
+      <span>🐾</span>
+      <span>找兔兔</span>
+    </button>
+
+    <button id="topBtn" class="ro-fab fab-top" type="button" aria-label="回到最上方" title="傳送回 Day 1">
+      <span>▲</span>
+    </button>
+  </div>
+
+  <!-- Classic RO NPC Dialogue Info Card Modal -->
+  <div id="spotModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="ro-window modal-ro-window">
+      <div class="ro-win-bar">
+        <span class="ro-dot"></span>
+        <span class="ro-win-title" id="modalWindowTitle">[ NPC 導覽 ] 景點情報</span>
+        <button id="closeModalBtn" class="ro-win-close" type="button" aria-label="關閉視窗">×</button>
+      </div>
+
+      <div class="ro-modal-scroll">
+        <!-- Upper Half: Real Attraction Photo -->
+        <div class="ro-photo-frame">
+          <div class="photo-box">
+            <img id="modalPhoto" src="" alt="" class="modal-photo" loading="eager" />
+            <div class="photo-badges" id="modalPhotoBadges"></div>
+            <button id="visitedToggleBtn" class="stamp-btn" type="button">
+              <span class="stamp-icon">★</span>
+              <span class="stamp-text">打卡</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Lower Half: Classic RO NPC White Dialogue Box -->
+        <div class="ro-npc-box">
+          <div class="spot-meta-row">
+            <span class="day-chip" id="modalDayChip"></span>
+            <span class="time-chip" id="modalTimeChip"></span>
+            <span class="score-chip hidden" id="modalScoreChip"></span>
+          </div>
+
+          <h2 id="modalTitle" class="spot-title"></h2>
+
+          <div id="modalTransitBox" class="transit-box hidden">
+            <div class="transit-label">[ 傳送與交通方式 ]</div>
+            <p id="modalTransitText" class="transit-text"></p>
+          </div>
+
+          <p id="modalSummary" class="spot-summary"></p>
+
+          <div id="modalTipsBox" class="tips-box hidden">
+            <span class="tips-icon">💡</span>
+            <p id="modalTipsText" class="tips-text"></p>
+          </div>
+
+          <div id="modalCandidates" class="candidates-wrap hidden"></div>
+          <div id="modalExtraLinks" class="extra-links hidden"></div>
+
+          <div class="cta-row">
+            <a id="modalMapBtn" href="#" target="_blank" rel="noopener noreferrer" class="ro-btn ro-btn-primary">
+              📍 開啟 Google Maps
+            </a>
+            <a id="modalTabelogBtn" href="#" target="_blank" rel="noopener noreferrer" class="ro-btn ro-btn-gold hidden">
+              🍽️ Tabelog
+            </a>
+          </div>
+        </div>
+
+        <div class="ro-dialog-footer">
+          <button id="prevSpotBtn" class="ro-bevel-btn" type="button">◀ 上一站</button>
+          <span id="spotIndexLabel" class="step-index">1 / 55</span>
+          <button id="nextSpotBtn" class="ro-bevel-btn ro-bevel-next" type="button">下一站 next ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Classic RO NPC Cut-in Welcome Dialogue Overlay (Featuring Animated Mochi Bunny!) -->
+  <div id="welcomeModal" class="welcome-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="welcome-stage">
+      <div class="welcome-portrait-wrap">
+        <div class="bunny-rig welcome-bunny-rig">
+          <svg class="welcome-bunny-svg" viewBox="0 0 140 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="麻糬旅人兔">
+            <g class="bunny-tail">
+              <circle cx="38" cy="108" r="10.5" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.5"/>
+            </g>
+            <g class="bunny-leg bunny-leg-back">
+              <path d="M51 114 C48 125, 48 135, 56 136 C64 137, 67 128, 65 115 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="bunny-arm bunny-arm-back welcome-wave-arm">
+              <path d="M43 82 C30 74, 24 64, 31 59 C38 55, 47 64, 50 76 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="bunny-leg bunny-leg-front">
+              <path d="M76 114 C75 126, 78 136, 86 136 C94 136, 95 125, 90 113 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+            <g class="bunny-torso">
+              <g class="bunny-ear bunny-ear-left">
+                <path d="M51 44 C46 19, 61 14, 65 39" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="bunny-ear bunny-ear-right">
+                <path d="M75 39 C79 14, 94 19, 89 44" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <path d="M42 74 C40 50, 52 36, 70 36 C88 36, 100 50, 98 74 C103 95, 100 119, 70 120 C40 119, 37 95, 42 74 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="54" cy="69" rx="6.8" ry="4.2" fill="#F9A8BC" opacity="0.82"/>
+              <ellipse cx="86" cy="69" rx="6.8" ry="4.2" fill="#F9A8BC" opacity="0.82"/>
+              <circle class="bunny-eye" cx="62" cy="61" r="3.6" fill="#3D2418"/>
+              <circle class="bunny-eye" cx="78" cy="61" r="3.6" fill="#3D2418"/>
+              <path d="M64.5 68 Q67.3 72.2 70 68.5 Q72.7 72.2 75.5 68" fill="none" stroke="#4A2E20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <g class="bunny-arm bunny-arm-front">
+                <path d="M96 81 C107 87, 110 97, 103 102 C97 106, 90 99, 89 89 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ro-window welcome-ro-window">
+        <div class="ro-win-bar">
+          <span class="ro-dot"></span>
+          <span class="ro-win-title">[ 旅伴組隊公告 ] 麻糬旅人兔</span>
+        </div>
+        <div class="ro-npc-box welcome-npc-body">
+          <p class="dialogue-speaker">【麻糬旅人兔 🐰】</p>
+          <p class="dialogue-text">
+            歡迎登入 <span class="ro-highlight-blue">2027 東京冬日冒險 Online</span>！<br />
+            點擊地圖上的任一個<span class="ro-highlight-red">景點傳送點</span>，兔兔就會邁開雙腳慢慢走過去、沿路留下可愛腳印，並開啟實景照片與 Google Maps 導航喔！
+          </p>
+          <div class="hotel-mini-card">
+            <div class="hotel-mini-title">🏨 復活儲存點：MONday Apart Premium 日本橋</div>
+            <div class="hotel-mini-desc">7 晚固定住宿（35–45㎡＋洗脫烘＋24H 櫃檯）</div>
+            <a href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJhVUStVSJGGAR3i5HgdWIAYs" target="_blank" rel="noopener noreferrer" class="hotel-mini-link">📍 查看復活點地圖 ▶</a>
+          </div>
+        </div>
+        <div class="ro-dialog-footer welcome-footer">
+          <span class="ro-quest-hint">🐾 走過會留下腳印喔！</span>
+          <button id="startJourneyBtn" class="ro-bevel-btn ro-bevel-next btn-start-ro" type="button">出發 next ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RO Quest Log / Full 8-Day Itinerary Drawer -->
+  <div id="listDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="ro-win-bar drawer-bar">
+        <span class="ro-dot"></span>
+        <span class="ro-win-title">[ 任務視窗 ] 8 天東京遠征總覽</span>
+        <button id="closeDrawerBtn" class="ro-win-close" type="button" aria-label="關閉清單">×</button>
+      </div>
+      <div class="drawer-sub">點選任一任務地點，兔兔會慢慢走過去！</div>
+      <div id="drawerList" class="drawer-list"></div>
+    </div>
+  </div>
+
+  <script src="data/itinerary.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
