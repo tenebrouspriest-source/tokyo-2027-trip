@@ -816,10 +816,11 @@
   function scrollToMapY(svgY, instant = false) {
     const stageRect = mapStage.getBoundingClientRect();
     const scale = stageRect.height / totalMapHeight;
-    const targetDocY = window.scrollY + stageRect.top + svgY * scale - window.innerHeight * 0.48;
+    const targetDocY = window.scrollY + stageRect.top + svgY * scale - window.innerHeight * 0.46;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     window.scrollTo({
-      top: Math.max(0, targetDocY),
-      behavior: instant ? "auto" : "smooth"
+      top: Math.max(0, Math.min(maxScroll, targetDocY)),
+      behavior: instant ? "instant" : "smooth"
     });
   }
 
@@ -908,13 +909,16 @@
         lastTrailLen = currentRoadLen;
       }
 
+      // Smooth 60fps RPG camera tracking (uses behavior:"instant" per frame so CSS smooth scroll never stalls it!)
       const stageRect = mapStage.getBoundingClientRect();
       const scale = stageRect.height / totalMapHeight;
-      const walkerScreenY = stageRect.top + pt.y * scale;
-      const desiredY = window.innerHeight * 0.48;
-      const deltaY = walkerScreenY - desiredY;
-      if (Math.abs(deltaY) > 12) {
-        window.scrollBy(0, deltaY * 0.12);
+      const walkerDocY = window.scrollY + stageRect.top + pt.y * scale;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const desiredScrollY = Math.max(0, Math.min(maxScroll, walkerDocY - window.innerHeight * 0.46));
+      const deltaY = desiredScrollY - window.scrollY;
+      if (Math.abs(deltaY) > 1.5) {
+        const nextY = window.scrollY + deltaY * 0.16;
+        window.scrollTo({ top: nextY, behavior: "instant" });
       }
 
       if (progress < 1) {
@@ -923,6 +927,8 @@
         walkRafId = null;
         isWalking = false;
         currentSpotIndex = targetIndex;
+        // Snap camera cleanly onto the arrived destination so bunny is always centered in view!
+        scrollToMapY(targetNode.y, false);
         // Hop out of the vehicle back into our cute standing mochi bunny upon arrival!
         walker.dataset.mode = "walk";
         walker.classList.remove("is-walking");
@@ -1152,7 +1158,9 @@
       const active = Number(p.dataset.day) === dayNum;
       p.classList.toggle("active", active);
       if (active) {
-        p.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+        // Horizontal-only scroll on dayBar so it never hijacks vertical page camera tracking!
+        const targetLeft = p.offsetLeft - dayBar.clientWidth / 2 + p.clientWidth / 2;
+        dayBar.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
       }
     });
   }

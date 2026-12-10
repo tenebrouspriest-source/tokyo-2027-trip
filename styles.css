@@ -37,7 +37,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background: linear-gradient(180deg, #98C5E8 0%, #C6E2B3 50%, #BFD9F2 100%);
   min-height: 100%;
 }
