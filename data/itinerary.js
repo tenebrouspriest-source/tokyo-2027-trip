@@ -355,13 +355,13 @@ window.TRIP_SPOTS = [
     moveMode: "walk",
     day: 2,
     time: "12:00",
-    name: "淺草午餐（2 間精選）",
+    name: "淺草午餐（3 間精選）",
     shortName: "淺草午餐",
     icon: "🍜",
     category: "meal-choice",
     photo: "assets/photos/yoroiya.webp",
     transit: "🚶 淺草寺周邊步行可達，用餐後可歸還和服換好走的鞋",
-    npcPrompt: "拍完和服美照剛剛好到了午餐時間！淺草有經典名代柚子醬油拉麵，也有避開人潮的百年天丼老店，想吃哪一間呢？",
+    npcPrompt: "拍完和服美照剛剛好到了午餐時間！淺草幫你們精選了 3 間非牛人氣老店（柚子醬油拉麵、百年天丼、江戶前炭烤鰻魚飯），想吃哪一間呢？",
     mealChoices: [
       {
         name: "淺草名代拉麵 Yoroiya（與ろゐ屋）",
@@ -384,6 +384,17 @@ window.TRIP_SPOTS = [
         tips: "營業 11:30–14:30、17:00–20:00（週三公休，週四中午正常營業）。",
         mapUrl: "https://www.google.com/maps/place/?q=place_id:ChIJcYeGU5KOGGAR-v1p0XIf3m4",
         tabelogUrl: "https://tabelog.com/tokyo/A1311/A131104/13008694/"
+      },
+      {
+        name: "雷門 うなぎ 色川（Unagi Irokawa）",
+        cuisine: "百年鰻魚飯",
+        icon: "🐟",
+        score: "3.72",
+        photo: "assets/photos/food-irokawa.webp",
+        summary: "創業於 1861 年（文久元年）的淺草超傳奇炭烤鰻魚飯老舖！備長炭細火現烤、醬汁醇厚清爽，鬆軟鮮甜完全不膩口，純鰻魚料理零牛肉。",
+        tips: "雷門步行約 4 分鐘；週四僅營業午餐 11:30–14:00（賣完即止，週日公休），建議早點去排！",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%9B%B7%E9%96%80+%E3%81%86%E3%81%AA%E3%81%8E+%E8%89%B2%E5%B7%9D+%E6%B5%85%E8%8D%89",
+        tabelogUrl: "https://tabelog.com/tokyo/A1311/A131102/13003697/"
       }
     ]
   },
@@ -554,14 +565,14 @@ window.TRIP_SPOTS = [
     moveMode: "walk",
     day: 3,
     time: "川越午餐",
-    name: "川越午餐備選（2 間名店）",
+    name: "川越午餐備選（3 間名店）",
     shortName: "川越午餐",
     icon: "🍽️",
     category: "meal-choice",
     optional: true,
     photo: "assets/photos/food-ogakiku.webp",
     transit: "🚶 川越老街／本川越站周邊（若打算回池袋吃午餐可跳過這站）",
-    npcPrompt: "如果打算先在川越吃飽再回池袋，這兩間都是 Tabelog 超高分的川越必吃神店！想先看百年鰻魚飯還是元祖濃厚沾麵呢？",
+    npcPrompt: "如果打算先在川越吃飽再回池袋，這 3 間都是 Tabelog 超高分的川越必吃名店（百年鰻魚飯、元祖濃厚沾麵、百名店手打烏龍麵），想先看哪一間呢？",
     mealChoices: [
       {
         name: "鰻魚飯老店 小川菊（Ogakiku）",
@@ -584,6 +595,17 @@ window.TRIP_SPOTS = [
         tips: "週五 11:30–16:20，從本川越站步行約 3 分鐘。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%A0%91%E8%80%85+%E6%9C%AC%E5%BA%97+%E5%B7%9D%E8%B6%8A&query_place_id=ChIJLanBrF7aGGAR3LhxtjUKXk4",
         tabelogUrl: "https://tabelog.com/saitama/A1103/A110303/11000150/"
+      },
+      {
+        name: "手打うどん 長谷沼（Hasenuma）",
+        cuisine: "手打烏龍麵",
+        icon: "🍜",
+        score: "3.80",
+        photo: "assets/photos/food-hasenuma.webp",
+        summary: "本川越站步行僅 1 分鐘的 Tabelog 烏龍麵百名店！師承正統香川讚岐名店，麵條滑順富有彈性，搭配現炸雞肉與竹輪天婦羅超對味（無牛肉）。",
+        tips: "週五午餐 11:00–15:00（週二、三公休）；就在車站旁，吃完搭車回池袋超順路！",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E6%89%93%E3%81%86%E3%81%A9%E3%82%93+%E9%95%B7%E8%B0%B7%E6%B2%BC+%E5%B7%9D%E8%B6%8A",
+        tabelogUrl: "https://tabelog.com/saitama/A1103/A110303/11035613/"
       }
     ]
   },
@@ -592,13 +614,13 @@ window.TRIP_SPOTS = [
     moveMode: "train",
     day: 3,
     time: "12:40",
-    name: "池袋午餐（2 間印度料理精選）",
+    name: "池袋午餐（3 間精選）",
     shortName: "池袋午餐",
-    icon: "🍛",
+    icon: "🍽️",
     category: "meal-choice",
     photo: "assets/photos/food-saffron.webp",
     transit: "🚆 12:00 東武東上線急行返池袋（32 分 ¥480）→ 東口往太陽城順路範圍內",
-    npcPrompt: "回到池袋啦！在前往太陽城和 Chiikawa Park 之前，順路有兩間口碑超好的高評價印度料理餐廳，今天中午想選哪一間？",
+    npcPrompt: "回到池袋啦！前往太陽城和 Chiikawa Park 之前，順路有 2 間高口碑印度料理，以及 Tabelog 烏龍麵百名店「うちたて家」，今天中午想選哪一間？",
     mealChoices: [
       {
         name: "Saffron 池袋（インド料理サフラン池袋）",
@@ -621,6 +643,17 @@ window.TRIP_SPOTS = [
         tips: "週五全天營業 11:00–23:00，不用擔心錯過午休時間。",
         mapUrl: "https://www.google.com/maps/place/?q=place_id:ChIJfykOsWiNGGARwsXdy5vvYJc",
         tabelogUrl: "https://tabelog.com/tokyo/A1305/A130501/13061599/"
+      },
+      {
+        name: "本格武蔵野うどん うちたて家",
+        cuisine: "武藏野烏龍麵",
+        icon: "🍜",
+        score: "3.70",
+        photo: "assets/photos/food-uchitateya.webp",
+        summary: "池袋東口步行約 5 分鐘的 Tabelog 烏龍麵百名店！現打現煮的極粗武藏野烏龍麵嚼勁十足，招牌溫熱豬肉高湯沾汁「肉汁うどん」與味噌煮込烏龍麵冬天吃超暖胃（無牛肉）。",
+        tips: "全年無休 11:00–21:00，週五午餐營業，位於東口往太陽城南側順路區域。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%86%E3%81%A1%E3%81%9F%E3%81%A6%E5%AE%B6+%E6%B1%A0%E8%A2%8B",
+        tabelogUrl: "https://tabelog.com/tokyo/A1305/A130504/13003930/"
       }
     ]
   },
@@ -692,13 +725,13 @@ window.TRIP_SPOTS = [
     moveMode: "train",
     day: 3,
     time: "19:45",
-    name: "池袋・新宿晚餐（2 間精選）",
+    name: "池袋・新宿晚餐（3 間精選）",
     shortName: "池袋新宿晚餐",
     icon: "🍽️",
     category: "meal-choice",
     photo: "assets/photos/food-mutekiya.webp",
     transit: "🚇 19:30 副都心線往新宿三丁目（8 分 ¥178，C7/C8 出口走 3–5 分）",
-    npcPrompt: "週五晚上的重頭戲晚餐！要在池袋吃超人氣無敵家厚叉燒豚骨拉麵，還是到新宿三丁目吃社群爆紅的邪惡明太子起司烤餅呢？",
+    npcPrompt: "週五晚上的重頭戲晚餐！幫你們準備了池袋厚叉燒無敵家、新宿三丁目邪惡明太子起司烤餅，以及新宿鴨雞醬油拉麵百名店，今晚想吃哪一間？",
     mealChoices: [
       {
         name: "無敵家拉麵（麺創房 無敵家）",
@@ -721,6 +754,17 @@ window.TRIP_SPOTS = [
         tips: "週五營業 11:00–23:00，吃完直接散步去 check ＆ Lumiere 書店。",
         mapUrl: "https://www.google.com/maps/place/?q=place_id:ChIJ8WXTe9uMGGAR8m0e7R1NcC0",
         tabelogUrl: "https://tabelog.com/tokyo/A1304/A130401/13020613/"
+      },
+      {
+        name: "らぁ麺 はやし田 新宿本店",
+        cuisine: "鴨雞醬油拉麵",
+        icon: "🍜",
+        score: "3.78",
+        photo: "assets/photos/food-hayashida.webp",
+        summary: "新宿三丁目站步行僅 2 分鐘的拉麵百名店傳奇！以合鴨與大山雞全雞慢熬的清澈黃金醬油湯頭香氣層次豐富，搭配舒肥豬叉燒與雞叉燒，完全無牛肉超安心！",
+        tips: "全年無休 11:00–23:00，就在新宿丸井後方，吃完走 3 分鐘就到新宿二丁目書店群！",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%81%81%E9%BA%BA+%E3%81%AF%E3%82%84%E3%81%97%E7%94%B0+%E6%96%B0%E5%AE%BF%E6%9C%AC%E5%BA%97",
+        tabelogUrl: "https://tabelog.com/tokyo/A1304/A130401/13217436/"
       }
     ]
   },
@@ -795,13 +839,13 @@ window.TRIP_SPOTS = [
     moveMode: "walk",
     day: 4,
     time: "12:15",
-    name: "原宿・表參道午餐（2 間精選）",
+    name: "原宿・表參道午餐（3 間精選）",
     shortName: "原宿午餐",
     icon: "🍽️",
     category: "meal-choice",
     photo: "assets/photos/food-maisen.webp",
     transit: "🚶 原宿～表參道周邊步行範圍內",
-    npcPrompt: "逛完魔法世界該補充體力囉！表參道有昭和老錢湯改建的邁泉黑豚炸豬排本店，原宿也有清爽系柚子鹽拉麵 AFURI，想選哪一間呢？",
+    npcPrompt: "逛完魔法世界該補充體力囉！表參道有昭和錢湯邁泉豬排、百名店銘柄豚「tonkatsu.jp」，原宿也有清爽柚子鹽拉麵 AFURI，想選哪一間呢？",
     mealChoices: [
       {
         name: "邁泉 青山本店（とんかつ まい泉）",
@@ -824,6 +868,17 @@ window.TRIP_SPOTS = [
         tips: "原宿站旁步行 3 分鐘，清爽不油膩、翻桌速度快。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=AFURI+Harajuku+Tokyo",
         tabelogUrl: "https://tabelog.com/tokyo/A1306/A130601/13093836/"
+      },
+      {
+        name: "tonkatsu.jp 表参道",
+        cuisine: "銘柄豚炸豬排",
+        icon: "🥩",
+        score: "3.71",
+        photo: "assets/photos/food-tonkatsujp.webp",
+        summary: "表參道站步行僅 2 分鐘的 Tabelog 炸豬排百名店！每日嚴選全日本各地夢幻「銘柄豚」（如 TOKYO X、鹿兒島黑豚等）低溫慢炸，肉汁甜美細緻，純豬肉專賣零牛肉！",
+        tips: "週六午餐 11:00–15:00（L.O. 14:30，週一二公休）；人氣高建議提早前往或先抽整理券。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=tonkatsu.jp+%E8%A1%A8%E5%8F%82%E9%81%93",
+        tabelogUrl: "https://tabelog.com/tokyo/A1306/A130602/13264426/"
       }
     ]
   },
@@ -961,13 +1016,13 @@ window.TRIP_SPOTS = [
     moveMode: "walk",
     day: 5,
     time: "12:00",
-    name: "春日部午餐（2 間炸豬排精選）",
+    name: "春日部午餐（3 間精選）",
     shortName: "春日部午餐",
-    icon: "🥩",
+    icon: "🍽️",
     category: "meal-choice",
     photo: "assets/photos/food-tonq.webp",
-    transit: "🚶 春日部站周邊／LaLa Garden 3F；餐後 13:00 搭東武線直通半藏門線返回三越前（約 55 分 ¥638）",
-    npcPrompt: "拍完蠟筆小新巡禮準備吃午餐囉！春日部有兩間很棒的炸豬排定食店，想選車站旁的厚切老店還是就在 LaLa Garden 3 樓的順路店？",
+    transit: "🚶 春日部站東口／西口步行 3–10 分內；餐後 13:00 搭東武線直通半藏門線返回三越前（約 55 分 ¥638）",
+    npcPrompt: "拍完蠟筆小新巡禮準備吃午餐囉！幫你們精選了 3 間春日部站步行 10 分內的高分非牛美食（厚切炸豬排、無化調雞貝三湯拉麵、濃厚魚介沾麵），想吃哪一間？",
     mealChoices: [
       {
         name: "Ton Q 春日部店（とんかつ とんQ）",
@@ -981,15 +1036,26 @@ window.TRIP_SPOTS = [
         tabelogUrl: "https://tabelog.com/saitama/A1102/A110204/11001120/"
       },
       {
-        name: "富金豚 LaLa Garden 春日部 3F",
-        cuisine: "炸豬排",
-        icon: "🥩",
-        score: "3.07",
-        photo: "assets/photos/food-tomikinton.webp",
-        summary: "就在蠟筆小新動感攝影棚同一棟商場 3 樓！逛完主題區不用再多走路移動，動線最輕鬆省力。",
-        tips: "週日營業 11:00–22:00，適合想把時間留給下午日本橋行程時選擇。",
-        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%AF%8C%E9%87%91%E8%B1%9A+%E3%83%A9%E3%83%A9%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E6%98%A5%E6%97%A5%E9%83%A8&query_place_id=ChIJr4rvBku5GGARNAieD-39v3k",
-        tabelogUrl: "https://tabelog.com/tw/saitama/A1102/A110204/11023022/"
+        name: "麺や 豊（めんや ゆたか）",
+        cuisine: "雞貝三湯拉麵",
+        icon: "🍜",
+        score: "3.58",
+        photo: "assets/photos/food-yutaka.webp",
+        summary: "春日部站東口步行僅 3 分鐘的在地最強排隊拉麵！堅持無化調，以大山雞、煮干魚介與蛤蜊熬出清甜深邃的三重湯頭，搭配自家製麵與滑嫩雲吞超療癒（無牛肉）。",
+        tips: "週日午餐 11:30–15:00（週二、第 3 週一公休）；離春日部站超近，吃完直接搭車回日本橋！",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E3%82%84+%E8%B1%8A+%E6%98%A5%E6%97%A5%E9%83%A8",
+        tabelogUrl: "https://tabelog.com/saitama/A1102/A110204/11032332/"
+      },
+      {
+        name: "金狼（きんろう）",
+        cuisine: "煮干拉麵・沾麵",
+        icon: "🍜",
+        score: "3.60",
+        photo: "assets/photos/food-kinrou.webp",
+        summary: "春日部站西口步行約 4–5 分鐘（離 LaLa Garden 超近！）由埼玉名店「狼煙」體系出身，主打濃厚豚雞魚介沾麵與香氣滿點的煮干中華拉麵，完全無牛肉！",
+        tips: "週日午餐 11:30–14:30（週四公休，賣完提早打烊）；逛完動感攝影棚走過去超順路！",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%87%91%E7%8B%BC+%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3+%E6%98%A5%E6%97%A5%E9%83%A8",
+        tabelogUrl: "https://tabelog.com/saitama/A1102/A110204/11039812/"
       }
     ]
   },
@@ -1276,13 +1342,13 @@ window.TRIP_SPOTS = [
     moveMode: "walk",
     day: 6,
     time: "19:30",
-    name: "東京車站八重洲晚餐（精選）",
+    name: "東京車站八重洲晚餐（3 間精選）",
     shortName: "東京車站晚餐",
-    icon: "🍛",
+    icon: "🍽️",
     category: "meal-choice",
     photo: "assets/photos/food-ericksouth.webp",
-    transit: "🚶 東京車站八重洲地下街內（免吹風淋雨）；餐後 21:30 散步 12–15 分直接回飯店（¥0）",
-    npcPrompt: "富士山一日遊回來吹了一天冷風，最適合吃香料暖胃大餐！八重洲地下街有超強南印度咖哩名店，也能在地下街找非牛燒肉或暖胃火鍋喔：",
+    transit: "🚶 東京車站八重洲地下街～日本橋步行 5 分內；餐後散步回日本橋飯店（¥0）",
+    npcPrompt: "富士山一日遊回來吹了一天冷風，幫你們精選了 3 間東京車站步行 5 分內、Tabelog 3.66+ 的非牛暖胃名店（南印度咖哩、元祖濃厚沾麵、日本橋海鮮丼茶泡飯），今晚想吃哪一間？",
     mealChoices: [
       {
         name: "Erick South Yaesu（エリックサウス 八重洲店）",
@@ -1296,15 +1362,26 @@ window.TRIP_SPOTS = [
         tabelogUrl: "https://tabelog.com/tokyo/A1302/A130202/13130363/"
       },
       {
-        name: "八重洲地下街（非牛燒肉／暖胃火鍋）",
-        cuisine: "地下街美食",
-        icon: "🍲",
-        score: "",
-        photo: "assets/photos/tokyo-station.webp",
-        summary: "如果不想吃咖哩，八重洲地下街與一番街聚集了上百家暖胃拉麵、鍋物與非牛燒肉居酒屋，吃飽散步 12 分鐘就能回日本橋曼迪泡澡！",
-        tips: "東京車站地下街直通暖氣房，冬天覓食超舒服。",
-        mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJC3Cf2PuLGGAROO00ukl8JwA",
-        tabelogUrl: ""
+        name: "六厘舎 東京ラーメンストリート",
+        cuisine: "魚介豚骨沾麵",
+        icon: "🍜",
+        score: "3.76",
+        photo: "assets/photos/food-rokurinsha.webp",
+        summary: "東京車站一番街 B1 東京拉麵街的傳奇百名店！濃厚豚骨魚介沾醬緊緊裹住極粗彈牙麵條，最後加入高湯稀釋（スープ割り）暖心又滿足，完全無牛肉！",
+        tips: "全年無休營業至 23:00（L.O. 22:30）；富士山巴士下車直接走進車站地下街免吹風！",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E5%8E%98%E8%88%8E+%E6%9D%B1%E4%BA%AC%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC%E3%83%88",
+        tabelogUrl: "https://tabelog.com/tokyo/A1302/A130201/13093047/"
+      },
+      {
+        name: "日本橋海鮮丼 つじ半 日本橋本店",
+        cuisine: "海鮮丼・鯛茶泡飯",
+        icon: "🍣",
+        score: "3.66",
+        photo: "assets/photos/food-tsujihan.webp",
+        summary: "東京站八重洲北口步行約 5 分鐘（剛好在散步回日本橋飯店的路上！）超澎湃海鮮珠寶盒丼，吃到最後還能請師父淋上熱騰騰「真鯛高湯」變身豪華鯛魚茶泡飯！",
+        tips: "週一營業 10:00–22:30（L.O. 22:00）；冬天來一碗熱鯛魚高湯茶泡飯超暖胃，吃飽走 8 分鐘就回飯店！",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E6%A9%8B%E6%B5%B7%E9%AE%AE%E4%B8%BC+%E3%81%A4%E3%81%98%E5%8D%8A+%E6%97%A5%E6%9C%AC%E6%A9%8B%E6%9C%AC%E5%BA%97",
+        tabelogUrl: "https://tabelog.com/tokyo/A1302/A130202/13141314/"
       }
     ]
   },
@@ -1427,13 +1504,13 @@ window.TRIP_SPOTS = [
     moveMode: "walk",
     day: 8,
     time: "12:15",
-    name: "龜有・上野午餐（精選）",
-    shortName: "龜有午餐",
+    name: "龜有・上野午餐（3 間精選）",
+    shortName: "龜有上野午餐",
     icon: "🍜",
     category: "meal-choice",
     photo: "assets/photos/food-michi.webp",
-    transit: "🚶 龜有站步行約 3 分鐘（若排隊太久則於 13:15 搭 JR 常磐線回上野站吃午餐）",
-    npcPrompt: "最後一天的午餐大抉擇！龜有站旁藏著 Tabelog 3.79 分的東京神級沾麵「つけ麺 道」（剛好週三限定口味！），要排隊朝聖還是直接回上野覓食呢？",
+    transit: "🚶 龜有站步行約 3 分鐘（或 13:15 搭 JR 常磐線回上野站步行 5 分內吃午餐）",
+    npcPrompt: "最後一天的午餐 3 選 1！龜有站旁有 Tabelog 3.79 分的週三限定神級沾麵，回上野也有 3.74 分鴨肉拉麵與高 CP 值現炸豬排老店，想吃哪一間為旅程收尾？",
     mealChoices: [
       {
         name: "Tsukemen Michi（つけ麺 道）",
@@ -1447,15 +1524,26 @@ window.TRIP_SPOTS = [
         tabelogUrl: "https://tabelog.com/tokyo/A1324/A132403/13094595/"
       },
       {
-        name: "上野車站周邊午餐（彈性備案）",
-        cuisine: "彈性覓食",
-        icon: "🍱",
-        score: "",
-        photo: "assets/photos/ueno-park.webp",
-        summary: "如果つけ麺 道排隊人龍太長，建議 13:15 準時搭 JR 常磐線 20 分直達上野站，在車站周邊或阿美橫丁輕鬆享用午餐再逛上野公園，時間完全零壓力！",
-        tips: "回上野後 16:40 取行李、17:00 搭 Skyliner 往成田二航。",
-        mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJw2qQRZuOGGARWmROEiM2y7E",
-        tabelogUrl: ""
+        name: "らーめん 鴨to葱 上野御徒町本店",
+        cuisine: "鴨肉拉麵",
+        icon: "🍜",
+        score: "3.74",
+        photo: "assets/photos/food-kamotonegi.webp",
+        summary: "上野站／阿美橫丁步行約 5 分鐘的超人氣名店！湯頭只用「合鴨、大蔥、水」慢火熬出清甜鮮美的極致風味，還能自選兩種旬蔥搭配，軟嫩鴨胸完全無牛肉！",
+        tips: "週三全天營業（無空班）；若つけ麺 道排隊太久，搭車回上野吃這間順接公園＆阿美橫丁超完美！",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%83%BC%E3%82%81%E3%82%93+%E9%B4%A8to%E8%91%B1+%E4%B8%8A%E9%87%8E%E5%BE%A1%E5%BE%92%E7%94%BA%E6%9C%AC%E5%BA%97",
+        tabelogUrl: "https://tabelog.com/tokyo/A1311/A131101/13210392/"
+      },
+      {
+        name: "とんかつ 山家 上野店",
+        cuisine: "高 CP 值炸豬排",
+        icon: "🥩",
+        score: "3.55",
+        photo: "assets/photos/food-yamabe.webp",
+        summary: "上野站步行約 5 分鐘的在地傳奇平價炸豬排！厚切多汁的現炸里肌與腰內豬排定食千圓出頭就能享受，附高麗菜絲與熱騰騰蜆仔味噌湯，回台前最後一餐超滿足！",
+        tips: "週三午餐 11:00–15:00（無休）；就在阿美橫丁旁，吃完逛藥妝領行李搭 Skyliner 剛剛好。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E5%B1%B1%E5%AE%B6+%E4%B8%8A%E9%87%8E%E5%BA%97",
+        tabelogUrl: "https://tabelog.com/tokyo/A1311/A131101/13162760/"
       }
     ]
   },
