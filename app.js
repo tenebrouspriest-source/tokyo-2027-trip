@@ -25,6 +25,20 @@
   const spotModal = document.getElementById("spotModal");
   const modalWindowTitle = document.getElementById("modalWindowTitle");
   const closeModalBtn = document.getElementById("closeModalBtn");
+  const mealChoiceView = document.getElementById("mealChoiceView");
+  const mealDayChip = document.getElementById("mealDayChip");
+  const mealTimeChip = document.getElementById("mealTimeChip");
+  const mealVisitedBtn = document.getElementById("mealVisitedBtn");
+  const mealNpcPrompt = document.getElementById("mealNpcPrompt");
+  const mealTransitBox = document.getElementById("mealTransitBox");
+  const mealTransitText = document.getElementById("mealTransitText");
+  const npcChoiceList = document.getElementById("npcChoiceList");
+  const spotDetailView = document.getElementById("spotDetailView");
+  const mealBackBar = document.getElementById("mealBackBar");
+  const mealBackBtn = document.getElementById("mealBackBtn");
+  const mealPrevChoiceBtn = document.getElementById("mealPrevChoiceBtn");
+  const mealNextChoiceBtn = document.getElementById("mealNextChoiceBtn");
+  const mealChoiceIdxLabel = document.getElementById("mealChoiceIdxLabel");
   const modalPhotoBox = document.getElementById("modalPhotoBox");
   const modalPhoto = document.getElementById("modalPhoto");
   const modalPhotoBadges = document.getElementById("modalPhotoBadges");
@@ -65,6 +79,7 @@
   let visitedSet = loadVisited();
   let currentSpotIndex = 0;
   let activeModalIndex = 0;
+  let activeMealChoiceIdx = null; // null = showing choice menu (for meal-choice spots), number = showing chosen restaurant
   let activePhotos = [];
   let activePhotoIdx = 0;
   let photoLoadToken = 0;
@@ -679,9 +694,11 @@
       const idx = Number(btn.dataset.index);
       const spot = spots[idx];
       const isVisited = visitedSet.has(spot.id);
+      const isMeal = Array.isArray(spot.mealChoices) && spot.mealChoices.length > 0;
       btn.classList.toggle("is-current", idx === currentSpotIndex);
       btn.classList.toggle("is-booked", !!spot.booked && !isVisited);
-      btn.classList.toggle("is-optional", !!spot.optional && !isVisited);
+      btn.classList.toggle("is-optional", !!spot.optional && !isVisited && !isMeal);
+      btn.classList.toggle("is-meal", isMeal && !isVisited);
       btn.classList.toggle("is-visited", isVisited);
 
       const disc = btn.querySelector(".node-disc");
@@ -691,6 +708,8 @@
         disc.insertAdjacentHTML("beforeend", `<span class="node-tag visited">✓</span>`);
       } else if (spot.booked) {
         disc.insertAdjacentHTML("beforeend", `<span class="node-tag booked">預約</span>`);
+      } else if (isMeal) {
+        disc.insertAdjacentHTML("beforeend", `<span class="node-tag meal">${spot.mealChoices.length}選1</span>`);
       } else if (spot.optional) {
         disc.insertAdjacentHTML("beforeend", `<span class="node-tag optional">選配</span>`);
       }
@@ -835,8 +854,18 @@
 
   function getSpotPhotos(spot) {
     if (!spot) return [];
-    if (Array.isArray(spot.photos) && spot.photos.length) return spot.photos;
-    return spot.photo ? [spot.photo] : [];
+    const list = [];
+    if (Array.isArray(spot.photos) && spot.photos.length) {
+      list.push(...spot.photos);
+    } else if (spot.photo) {
+      list.push(spot.photo);
+    }
+    if (Array.isArray(spot.mealChoices)) {
+      spot.mealChoices.forEach((c) => {
+        if (c.photo) list.push(c.photo);
+      });
+    }
+    return list;
   }
 
   function preloadUrl(url) {
@@ -1015,14 +1044,153 @@
     renderModalPhoto(spot, activePhotoIdx);
   }
 
+  function renderMealChoiceMenu(spot, dayObj) {
+    activeMealChoiceIdx = null;
+    mealChoiceView.classList.remove("hidden");
+    spotDetailView.classList.add("hidden");
+
+    if (modalWindowTitle) {
+      modalWindowTitle.textContent = `[ 美食 NPC 對話 ] ${dayObj.shortZone} — ${spot.shortName}`;
+    }
+
+    mealDayChip.textContent = `Day ${dayObj.day} · ${dayObj.date} (${dayObj.weekday})`;
+    mealDayChip.style.background = dayObj.accent;
+    mealTimeChip.textContent = `🕒 ${spot.time}`;
+    mealNpcPrompt.textContent =
+      spot.npcPrompt || `這附近精選了 ${spot.mealChoices.length} 間人氣餐廳，冒險者想先看看哪一間？`;
+
+    if (spot.transit) {
+      mealTransitText.textContent = spot.transit;
+      mealTransitBox.classList.remove("hidden");
+    } else {
+      mealTransitBox.classList.add("hidden");
+    }
+
+    npcChoiceList.innerHTML = spot.mealChoices
+      .map(
+        (c, cIdx) => `
+        <button type="button" class="ro-choice-btn" data-cidx="${cIdx}">
+          <span class="ro-choice-arrow">▶</span>
+          <span class="ro-choice-icon">${c.icon || "🍽️"}</span>
+          <span class="ro-choice-main">
+            <div class="ro-choice-name">${c.name}</div>
+            <div class="ro-choice-tags">
+              ${c.cuisine ? `<span class="ro-cuisine-pill">${c.cuisine}</span>` : ""}
+              ${c.score ? `<span class="ro-tb-pill">★ Tabelog ${c.score}</span>` : ""}
+            </div>
+          </span>
+          <span class="ro-choice-chevron">›</span>
+        </button>`
+      )
+      .join("");
+
+    npcChoiceList.querySelectorAll(".ro-choice-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openMealChoiceDetail(spot, dayObj, Number(btn.dataset.cidx));
+      });
+    });
+
+    updateModalVisitedBtn(spot.id);
+    spotModal.querySelector(".ro-modal-scroll").scrollTop = 0;
+  }
+
+  function openMealChoiceDetail(spot, dayObj, choiceIdx) {
+    const choice = spot.mealChoices[choiceIdx];
+    if (!choice) return;
+    activeMealChoiceIdx = choiceIdx;
+
+    mealChoiceView.classList.add("hidden");
+    spotDetailView.classList.remove("hidden");
+    mealBackBar.classList.remove("hidden");
+    mealChoiceIdxLabel.textContent = `${choiceIdx + 1} / ${spot.mealChoices.length}`;
+
+    if (modalWindowTitle) {
+      modalWindowTitle.textContent = `[ 餐廳資料卡 ] ${choice.name}`;
+    }
+
+    activePhotos = [choice.photo || spot.photo];
+    activePhotoIdx = 0;
+    renderModalPhoto({ photo: choice.photo || spot.photo, name: choice.name }, 0);
+
+    const badges = [];
+    if (choice.cuisine) badges.push(`<span class="photo-pill" style="background:#D97324;">${choice.icon || "🍽️"} ${choice.cuisine}</span>`);
+    modalPhotoBadges.innerHTML = badges.join("");
+
+    updateModalVisitedBtn(spot.id);
+
+    modalDayChip.textContent = `Day ${dayObj.day} · ${dayObj.date} (${dayObj.weekday})`;
+    modalDayChip.style.background = dayObj.accent;
+    modalTimeChip.textContent = `🕒 ${spot.time}`;
+
+    if (choice.score) {
+      modalScoreChip.textContent = `★ Tabelog ${choice.score}`;
+      modalScoreChip.classList.remove("hidden");
+    } else {
+      modalScoreChip.classList.add("hidden");
+    }
+
+    modalTitle.textContent = `${choice.icon || "🍽️"} ${choice.name}`;
+
+    if (spot.transit) {
+      modalTransitText.textContent = spot.transit;
+      modalTransitBox.classList.remove("hidden");
+    } else {
+      modalTransitBox.classList.add("hidden");
+    }
+
+    modalSummary.textContent = choice.summary || "";
+
+    if (choice.tips) {
+      modalTipsText.textContent = choice.tips;
+      modalTipsBox.classList.remove("hidden");
+    } else {
+      modalTipsBox.classList.add("hidden");
+    }
+
+    modalCandidates.classList.add("hidden");
+    modalCandidates.innerHTML = "";
+    modalExtraLinks.classList.add("hidden");
+    modalExtraLinks.innerHTML = "";
+
+    modalMapBtn.href = choice.mapUrl || spot.mapUrl || "#";
+    if (choice.tabelogUrl) {
+      modalTabelogBtn.href = choice.tabelogUrl;
+      modalTabelogBtn.textContent = choice.score ? `🍽️ Tabelog ★${choice.score}` : "🍽️ Tabelog";
+      modalTabelogBtn.classList.remove("hidden");
+    } else {
+      modalTabelogBtn.classList.add("hidden");
+    }
+
+    spotModal.querySelector(".ro-modal-scroll").scrollTop = 0;
+  }
+
   function openSpotModal(index) {
     const spot = spots[index];
     if (!spot) return;
     activeModalIndex = index;
     const dayObj = dayById[spot.day];
 
-    // Preload current + adjacent spots so Prev/Next switches photos instantaneously!
+    // Preload current + adjacent spots (and ALL meal choices' photos!) so switching is instant
     preloadAroundIndex(index);
+
+    // Prev / Next map navigation buttons always available
+    prevSpotBtn.disabled = index <= 0;
+    nextSpotBtn.disabled = index >= spots.length - 1;
+    spotIndexLabel.textContent = `${index + 1} / ${spots.length}`;
+
+    // If this spot is a multi-restaurant choice node -> open RO NPC Choice Dialogue first!
+    if (Array.isArray(spot.mealChoices) && spot.mealChoices.length) {
+      renderMealChoiceMenu(spot, dayObj);
+      spotModal.classList.add("open");
+      spotModal.setAttribute("aria-hidden", "false");
+      return;
+    }
+
+    // Standard attraction card view
+    activeMealChoiceIdx = null;
+    mealChoiceView.classList.add("hidden");
+    spotDetailView.classList.remove("hidden");
+    mealBackBar.classList.add("hidden");
 
     if (modalWindowTitle) {
       modalWindowTitle.textContent = `[ NPC 導覽 ] ${dayObj.shortZone} — ${spot.shortName}`;
@@ -1107,14 +1275,11 @@
     modalMapBtn.href = spot.mapUrl;
     if (spot.tabelogUrl) {
       modalTabelogBtn.href = spot.tabelogUrl;
+      modalTabelogBtn.textContent = spot.tabelogScore ? `🍽️ Tabelog ★${spot.tabelogScore}` : "🍽️ Tabelog";
       modalTabelogBtn.classList.remove("hidden");
     } else {
       modalTabelogBtn.classList.add("hidden");
     }
-
-    prevSpotBtn.disabled = index <= 0;
-    nextSpotBtn.disabled = index >= spots.length - 1;
-    spotIndexLabel.textContent = `${index + 1} / ${spots.length}`;
 
     spotModal.classList.add("open");
     spotModal.setAttribute("aria-hidden", "false");
@@ -1132,6 +1297,10 @@
     visitedToggleBtn.innerHTML = isVisited
       ? `<span class="stamp-icon">✓</span><span class="stamp-text">已攻略</span>`
       : `<span class="stamp-icon">★</span><span class="stamp-text">打卡</span>`;
+    if (mealVisitedBtn) {
+      mealVisitedBtn.classList.toggle("is-visited", isVisited);
+      mealVisitedBtn.textContent = isVisited ? "✓ 已攻略" : "★ 打卡";
+    }
   }
 
   // ==================== 5. DAY BAR & QUEST DRAWER ====================
@@ -1282,7 +1451,7 @@
       if (e.target === spotModal) closeSpotModal();
     });
 
-    visitedToggleBtn.addEventListener("click", () => {
+    const toggleCurrentVisited = () => {
       const spot = spots[activeModalIndex];
       if (!spot) return;
       if (visitedSet.has(spot.id)) {
@@ -1293,6 +1462,29 @@
       saveVisited();
       updateModalVisitedBtn(spot.id);
       refreshNodeStates();
+    };
+    visitedToggleBtn.addEventListener("click", toggleCurrentVisited);
+    mealVisitedBtn.addEventListener("click", toggleCurrentVisited);
+
+    mealBackBtn.addEventListener("click", () => {
+      const spot = spots[activeModalIndex];
+      if (spot && spot.mealChoices) {
+        renderMealChoiceMenu(spot, dayById[spot.day]);
+      }
+    });
+
+    mealPrevChoiceBtn.addEventListener("click", () => {
+      const spot = spots[activeModalIndex];
+      if (!spot || !spot.mealChoices || activeMealChoiceIdx === null) return;
+      const next = (activeMealChoiceIdx - 1 + spot.mealChoices.length) % spot.mealChoices.length;
+      openMealChoiceDetail(spot, dayById[spot.day], next);
+    });
+
+    mealNextChoiceBtn.addEventListener("click", () => {
+      const spot = spots[activeModalIndex];
+      if (!spot || !spot.mealChoices || activeMealChoiceIdx === null) return;
+      const next = (activeMealChoiceIdx + 1) % spot.mealChoices.length;
+      openMealChoiceDetail(spot, dayById[spot.day], next);
     });
 
     prevSpotBtn.addEventListener("click", () => {

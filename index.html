@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261211" />
+  <link rel="stylesheet" href="styles.css?v=20261214" />
 </head>
 <body>
   <!-- Subtle winter snowfall layer -->
@@ -306,60 +306,110 @@
       </div>
 
       <div class="ro-modal-scroll">
-        <!-- Upper Half: Real Attraction Photo(s) with Multi-Photo Carousel & Instant Swap -->
-        <div class="ro-photo-frame">
-          <div class="photo-box" id="modalPhotoBox">
-            <img id="modalPhoto" src="" alt="" class="modal-photo" loading="eager" decoding="async" />
-            <div class="photo-badges" id="modalPhotoBadges"></div>
-            <button id="photoPrevBtn" class="photo-nav photo-prev hidden" type="button" aria-label="上一張照片">‹</button>
-            <button id="photoNextBtn" class="photo-nav photo-next hidden" type="button" aria-label="下一張照片">›</button>
-            <div id="photoDots" class="photo-dots hidden" aria-label="切換照片"></div>
-            <span id="photoCounter" class="photo-counter hidden">1 / 2</span>
-            <button id="visitedToggleBtn" class="stamp-btn" type="button">
-              <span class="stamp-icon">★</span>
-              <span class="stamp-text">打卡</span>
-            </button>
+        <!-- VIEW A: Classic RO NPC Restaurant Choice Dialogue Menu (for Lunch / Dinner / Tea choice stops!) -->
+        <div id="mealChoiceView" class="meal-choice-view hidden">
+          <div class="ro-npc-dialogue-header">
+            <div class="npc-bunny-badge" aria-hidden="true">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M36 33 C32 14, 44 10, 47 29" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M55 29 C58 10, 70 14, 65 33" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M24 68 C21 44, 32 29, 50 29 C68 29, 79 44, 76 68 C74 84, 64 90, 50 90 C36 90, 26 84, 24 68 Z" fill="#FFFFFF" stroke="#4A2E20" stroke-width="5" stroke-linejoin="round"/>
+                <ellipse cx="36" cy="59" rx="6" ry="3.8" fill="#F9AEBE" opacity="0.85"/>
+                <ellipse cx="64" cy="59" rx="6" ry="3.8" fill="#F9AEBE" opacity="0.85"/>
+                <circle cx="43" cy="51" r="3.4" fill="#3D2418"/>
+                <circle cx="57" cy="51" r="3.4" fill="#3D2418"/>
+                <path d="M45 58 Q50 66 55 58 Z" fill="#F27D92" stroke="#4A2E20" stroke-width="2.4" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="npc-dialogue-meta">
+              <div class="spot-meta-row" style="margin-bottom:4px;">
+                <span class="day-chip" id="mealDayChip"></span>
+                <span class="time-chip" id="mealTimeChip"></span>
+                <button id="mealVisitedBtn" class="mini-visited-btn" type="button">★ 打卡</button>
+              </div>
+              <div class="dialogue-speaker" style="margin:0 0 4px;">【美食導覽員 🐰】</div>
+              <p id="mealNpcPrompt" class="npc-prompt-text"></p>
+            </div>
+          </div>
+
+          <div id="mealTransitBox" class="transit-box hidden">
+            <div class="transit-label">[ 位置與交通 ]</div>
+            <p id="mealTransitText" class="transit-text"></p>
+          </div>
+
+          <div class="ro-choice-frame">
+            <div class="ro-choice-title">▼ 請選擇想查看的餐廳資料卡：</div>
+            <div id="npcChoiceList" class="ro-choice-list"></div>
           </div>
         </div>
 
-        <!-- Lower Half: Classic RO NPC White Dialogue Box -->
-        <div class="ro-npc-box">
-          <div class="spot-meta-row">
-            <span class="day-chip" id="modalDayChip"></span>
-            <span class="time-chip" id="modalTimeChip"></span>
-            <span class="score-chip hidden" id="modalScoreChip"></span>
+        <!-- VIEW B: Attraction or Chosen Restaurant Detail Card -->
+        <div id="spotDetailView">
+          <!-- Back-to-Menu Ribbon (only shown when viewing a chosen restaurant!) -->
+          <div id="mealBackBar" class="meal-back-bar hidden">
+            <button id="mealBackBtn" class="ro-bevel-btn" type="button">◀ 回餐廳選單</button>
+            <div class="meal-switcher">
+              <button id="mealPrevChoiceBtn" class="ro-bevel-btn meal-arrow-btn" type="button" aria-label="上一間餐廳">‹</button>
+              <span id="mealChoiceIdxLabel" class="step-index">1 / 5</span>
+              <button id="mealNextChoiceBtn" class="ro-bevel-btn meal-arrow-btn" type="button" aria-label="下一間餐廳">›</button>
+            </div>
           </div>
 
-          <h2 id="modalTitle" class="spot-title"></h2>
-
-          <div id="modalTransitBox" class="transit-box hidden">
-            <div class="transit-label">[ 傳送與交通方式 ]</div>
-            <p id="modalTransitText" class="transit-text"></p>
+          <!-- Upper Half: Real Attraction / Food Photo(s) -->
+          <div class="ro-photo-frame">
+            <div class="photo-box" id="modalPhotoBox">
+              <img id="modalPhoto" src="" alt="" class="modal-photo" loading="eager" decoding="async" />
+              <div class="photo-badges" id="modalPhotoBadges"></div>
+              <button id="photoPrevBtn" class="photo-nav photo-prev hidden" type="button" aria-label="上一張照片">‹</button>
+              <button id="photoNextBtn" class="photo-nav photo-next hidden" type="button" aria-label="下一張照片">›</button>
+              <div id="photoDots" class="photo-dots hidden" aria-label="切換照片"></div>
+              <span id="photoCounter" class="photo-counter hidden">1 / 2</span>
+              <button id="visitedToggleBtn" class="stamp-btn" type="button">
+                <span class="stamp-icon">★</span>
+                <span class="stamp-text">打卡</span>
+              </button>
+            </div>
           </div>
 
-          <p id="modalSummary" class="spot-summary"></p>
+          <!-- Lower Half: Classic RO NPC White Dialogue Box -->
+          <div class="ro-npc-box">
+            <div class="spot-meta-row">
+              <span class="day-chip" id="modalDayChip"></span>
+              <span class="time-chip" id="modalTimeChip"></span>
+              <span class="score-chip hidden" id="modalScoreChip"></span>
+            </div>
 
-          <div id="modalTipsBox" class="tips-box hidden">
-            <span class="tips-icon">💡</span>
-            <p id="modalTipsText" class="tips-text"></p>
-          </div>
+            <h2 id="modalTitle" class="spot-title"></h2>
 
-          <div id="modalCandidates" class="candidates-wrap hidden"></div>
-          <div id="modalExtraLinks" class="extra-links hidden"></div>
+            <div id="modalTransitBox" class="transit-box hidden">
+              <div class="transit-label">[ 傳送與交通方式 ]</div>
+              <p id="modalTransitText" class="transit-text"></p>
+            </div>
 
-          <div class="cta-row">
-            <a id="modalMapBtn" href="#" target="_blank" rel="noopener noreferrer" class="ro-btn ro-btn-primary">
-              📍 開啟 Google Maps
-            </a>
-            <a id="modalTabelogBtn" href="#" target="_blank" rel="noopener noreferrer" class="ro-btn ro-btn-gold hidden">
-              🍽️ Tabelog
-            </a>
+            <p id="modalSummary" class="spot-summary"></p>
+
+            <div id="modalTipsBox" class="tips-box hidden">
+              <span class="tips-icon">💡</span>
+              <p id="modalTipsText" class="tips-text"></p>
+            </div>
+
+            <div id="modalCandidates" class="candidates-wrap hidden"></div>
+            <div id="modalExtraLinks" class="extra-links hidden"></div>
+
+            <div class="cta-row">
+              <a id="modalMapBtn" href="#" target="_blank" rel="noopener noreferrer" class="ro-btn ro-btn-primary">
+                📍 開啟 Google Maps
+              </a>
+              <a id="modalTabelogBtn" href="#" target="_blank" rel="noopener noreferrer" class="ro-btn ro-btn-gold hidden">
+                🍽️ Tabelog
+              </a>
+            </div>
           </div>
         </div>
 
         <div class="ro-dialog-footer">
           <button id="prevSpotBtn" class="ro-bevel-btn" type="button">◀ 上一站</button>
-          <span id="spotIndexLabel" class="step-index">1 / 55</span>
+          <span id="spotIndexLabel" class="step-index">1 / 63</span>
           <button id="nextSpotBtn" class="ro-bevel-btn ro-bevel-next" type="button">下一站 next ▶</button>
         </div>
       </div>
@@ -443,7 +493,7 @@
     </div>
   </div>
 
-  <script src="data/itinerary.js?v=20261211"></script>
-  <script src="app.js?v=20261211"></script>
+  <script src="data/itinerary.js?v=20261214"></script>
+  <script src="app.js?v=20261214"></script>
 </body>
 </html>
