@@ -188,9 +188,13 @@ window.TRIP_SPOTS = [
     category: "shop",
     photo: "assets/photos/akihabara.webp",
     transit: "🚆 16:30 飯店步行 6 分至 JR 神田站 → 搭山手線／京濱東北線 1 站（2 分，¥155）直達秋葉原",
-    summary: "第一晚就先衝電氣街把宅力補滿！從滿坑滿谷公仔模型的無線電會館（AmiAmi 等都在裡面）、超好挖寶的駿河屋本館，一路逛到整棟逛不完的 Yodobashi Akiba 跟松本清藥妝，霓虹街景加上動漫看板，立刻有「真的來到東京了」的實感。",
-    tips: "無線電會館 20:00 最早打烊建議排第一站，接著逛駿河屋（至 21:00）＆ Yodobashi（至 22:00），逛完直接吃秋葉原精選晚餐！",
-    mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ__-AdayOGGAR6EGPwvcpzTA"
+    summary: "第一晚就先衝電氣街把宅力補滿！從滿坑滿谷公仔模型的無線電會館（AmiAmi 等都在裡面）、超好挖寶的駿河屋本館、同人誌漫畫寶庫 Melonbooks 秋葉原 1 號店，一路逛到 Yodobashi Akiba、松本清藥妝，最後還能去秋葉原必逛地標 Pop Life Department M's（整棟成人向綜合賣場，營業到 23:00！），霓虹街景加上動漫看板，立刻有「真的來到東京了」的實感。",
+    tips: "順逛打烊順序：無線電會館（20:00）→ 駿河屋本館＆Melonbooks 1 號店（21:00）→ Yodobashi（22:00）→ Pop Life Department M's（23:00，吃完晚餐再慢慢逛也超充裕！）。",
+    mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ__-AdayOGGAR6EGPwvcpzTA",
+    extraLinks: [
+      { label: "📚 Melonbooks 秋葉原 1 號店", url: "https://www.google.com/maps/search/?api=1&query=Melonbooks+Akihabara+1st+Store" },
+      { label: "🔞 Pop Life Department M's", url: "https://www.google.com/maps/search/?api=1&query=Pop+Life+Department+M%27s+Akihabara" }
+    ]
   },
   {
     id: "akihabara-dinner",
