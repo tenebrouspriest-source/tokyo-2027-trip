@@ -1400,21 +1400,6 @@ window.TRIP_SPOTS = [
     ]
   },
   {
-    id: "hp-backlot-cafe",
-    moveMode: "walk",
-    day: 7,
-    time: "12:45",
-    name: "影城午餐：Backlot Cafe ＆ 奶油啤酒",
-    shortName: "外景咖啡午餐",
-    icon: "🍺",
-    category: "food",
-    photo: "assets/photos/hp-backlot-cafe.webp",
-    transit: "🚶 影城展區中點（單向動線不可中途離館，剛好在此用餐休息）",
-    summary: "逛到展區中段剛好進來充電！這裡主打霍格華茲四學院主題套餐，旁邊就是全球最大的奶油啤酒吧——無牛安心選包括赫夫帕夫（香草烤雞）、雷文克勞（英式魚派）與史萊哲林（豬肉香腸配薯泥；避開葛來分多烤牛肉即可）。喝完甜滋滋的無酒精奶油啤酒，旁邊還有專屬沖洗台可以把紀念塑膠杯洗乾淨帶回家收藏！",
-    tips: "吃飽走出去就是戶外區的海格小屋與三層紫色騎士公車，拍完再繼續後半段 9¾ 月台、騎掃帚綠幕體驗與斜角巷（約 16:00 結束）。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Backlot+Cafe+Warner+Bros+Studio+Tour+Tokyo"
-  },
-  {
     id: "shiba-park",
     moveMode: "train",
     day: 7,
