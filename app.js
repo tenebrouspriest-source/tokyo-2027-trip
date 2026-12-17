@@ -64,6 +64,17 @@
   const nextSpotBtn = document.getElementById("nextSpotBtn");
   const spotIndexLabel = document.getElementById("spotIndexLabel");
 
+  // HP Studio Tour Dedicated Deep-Blue Magical Guide Overlay
+  const hpGuideModal = document.getElementById("hpGuideModal");
+  const hpScrollBody = document.getElementById("hpScrollBody");
+  const hpCloseBtn = document.getElementById("hpCloseBtn");
+  const hpVisitedBtn = document.getElementById("hpVisitedBtn");
+  const hpPrevSpotBtn = document.getElementById("hpPrevSpotBtn");
+  const hpNextSpotBtn = document.getElementById("hpNextSpotBtn");
+  const hpSpotIndexLabel = document.getElementById("hpSpotIndexLabel");
+  const hpSlot1000 = document.getElementById("hpSlot1000");
+  const hpSlot0900 = document.getElementById("hpSlot0900");
+
   // Welcome & Drawer
   const welcomeModal = document.getElementById("welcomeModal");
   const startJourneyBtn = document.getElementById("startJourneyBtn");
@@ -1178,6 +1189,13 @@
     nextSpotBtn.disabled = index >= spots.length - 1;
     spotIndexLabel.textContent = `${index + 1} / ${spots.length}`;
 
+    // Dedicated Deep-Blue Magical Guide Overlay for Harry Potter Studio Tour Tokyo!
+    if (spot.id === "hp-studio-tour" && hpGuideModal) {
+      closeSpotModal();
+      openHpGuideModal(index);
+      return;
+    }
+
     // If this spot is a multi-restaurant choice node -> open RO NPC Choice Dialogue first!
     if (Array.isArray(spot.mealChoices) && spot.mealChoices.length) {
       renderMealChoiceMenu(spot, dayObj);
@@ -1291,6 +1309,25 @@
     spotModal.setAttribute("aria-hidden", "true");
   }
 
+  function openHpGuideModal(index) {
+    if (!hpGuideModal) return;
+    const spot = spots[index];
+    activeModalIndex = index;
+    if (hpPrevSpotBtn) hpPrevSpotBtn.disabled = index <= 0;
+    if (hpNextSpotBtn) hpNextSpotBtn.disabled = index >= spots.length - 1;
+    if (hpSpotIndexLabel) hpSpotIndexLabel.textContent = `${index + 1} / ${spots.length}`;
+    if (spot) updateModalVisitedBtn(spot.id);
+    hpGuideModal.classList.add("open");
+    hpGuideModal.setAttribute("aria-hidden", "false");
+    if (hpScrollBody) hpScrollBody.scrollTop = 0;
+  }
+
+  function closeHpGuideModal() {
+    if (!hpGuideModal) return;
+    hpGuideModal.classList.remove("open");
+    hpGuideModal.setAttribute("aria-hidden", "true");
+  }
+
   function updateModalVisitedBtn(spotId) {
     const isVisited = visitedSet.has(spotId);
     visitedToggleBtn.classList.toggle("is-visited", isVisited);
@@ -1300,6 +1337,10 @@
     if (mealVisitedBtn) {
       mealVisitedBtn.classList.toggle("is-visited", isVisited);
       mealVisitedBtn.textContent = isVisited ? "✓ 已攻略" : "★ 打卡";
+    }
+    if (hpVisitedBtn) {
+      hpVisitedBtn.classList.toggle("is-visited", isVisited);
+      hpVisitedBtn.textContent = isVisited ? "✓ 已攻略" : "★ 打卡";
     }
   }
 
@@ -1465,6 +1506,58 @@
     };
     visitedToggleBtn.addEventListener("click", toggleCurrentVisited);
     mealVisitedBtn.addEventListener("click", toggleCurrentVisited);
+    if (hpVisitedBtn) hpVisitedBtn.addEventListener("click", toggleCurrentVisited);
+
+    if (hpCloseBtn) hpCloseBtn.addEventListener("click", closeHpGuideModal);
+    if (hpGuideModal) {
+      hpGuideModal.addEventListener("click", (e) => {
+        if (e.target === hpGuideModal) closeHpGuideModal();
+      });
+      hpGuideModal.querySelectorAll(".hp-nav-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const targetId = pill.getAttribute("data-hp-target");
+          const targetEl = targetId ? document.getElementById(targetId) : null;
+          if (targetEl && hpScrollBody) {
+            const top = targetEl.offsetTop - 10;
+            hpScrollBody.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+          }
+        });
+      });
+      hpGuideModal.querySelectorAll(".hp-slot-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const slot = tab.getAttribute("data-slot");
+          hpGuideModal.querySelectorAll(".hp-slot-tab").forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle("active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          if (hpSlot1000 && hpSlot0900) {
+            hpSlot1000.classList.toggle("hidden", slot !== "1000");
+            hpSlot0900.classList.toggle("hidden", slot !== "0900");
+          }
+        });
+      });
+    }
+    if (hpPrevSpotBtn) {
+      hpPrevSpotBtn.addEventListener("click", () => {
+        if (activeModalIndex > 0) {
+          const nextIdx = activeModalIndex - 1;
+          preloadAroundIndex(nextIdx);
+          closeHpGuideModal();
+          handleNodeTap(nextIdx, true);
+        }
+      });
+    }
+    if (hpNextSpotBtn) {
+      hpNextSpotBtn.addEventListener("click", () => {
+        if (activeModalIndex < spots.length - 1) {
+          const nextIdx = activeModalIndex + 1;
+          preloadAroundIndex(nextIdx);
+          closeHpGuideModal();
+          handleNodeTap(nextIdx, true);
+        }
+      });
+    }
 
     mealBackBtn.addEventListener("click", () => {
       const spot = spots[activeModalIndex];
@@ -1553,6 +1646,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeSpotModal();
+        closeHpGuideModal();
         closeDrawer();
         closeWelcome();
       }

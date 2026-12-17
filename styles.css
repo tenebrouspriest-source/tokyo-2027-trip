@@ -2024,3 +2024,641 @@ body {
   font-size: 13px;
   color: #268249;
 }
+
+/* ==================== HP STUDIO TOUR DEEP-BLUE MAGICAL GUIDE OVERLAY ==================== */
+.hp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: radial-gradient(circle at 50% 0%, #172B60 0%, #0A1430 52%, #050A19 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
+}
+
+.hp-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hp-shell {
+  width: 100%;
+  max-width: 480px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #0B1638 0%, #10204C 45%, #0A1432 100%);
+  color: #F5EFE0;
+  border-left: 1px solid rgba(242, 208, 122, 0.2);
+  border-right: 1px solid rgba(242, 208, 122, 0.2);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+  transform: translateY(16px);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hp-backdrop.open .hp-shell {
+  transform: translateY(0);
+}
+
+.hp-topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
+  background: linear-gradient(180deg, #132557 0%, #0C183B 100%);
+  border-bottom: 1.5px solid rgba(242, 208, 122, 0.42);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  z-index: 5;
+}
+
+.hp-topbar-title {
+  font-size: 13.5px;
+  color: #FCE29A;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 6px rgba(242, 208, 122, 0.35);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hp-back-btn,
+.hp-visited-btn {
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1.5px solid rgba(242, 208, 122, 0.55);
+  background: rgba(20, 40, 88, 0.85);
+  color: #FCEAB2;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.hp-back-btn:active,
+.hp-visited-btn:active {
+  transform: scale(0.96);
+}
+
+.hp-visited-btn.is-visited {
+  background: linear-gradient(180deg, #2D8A56, #1E633D);
+  border-color: #7EE3A8;
+  color: #FFFFFF;
+}
+
+.hp-scroll {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 12px 12px 22px;
+  scroll-behavior: smooth;
+}
+
+/* Starry Hero Section */
+.hp-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 14px 12px 12px;
+  margin-bottom: 12px;
+  background: radial-gradient(circle at 22% 18%, rgba(75, 130, 255, 0.35), transparent 55%),
+    radial-gradient(circle at 86% 12%, rgba(242, 208, 122, 0.2), transparent 45%),
+    linear-gradient(160deg, #132861 0%, #0C1A42 60%, #09122F 100%);
+  border: 1.5px solid rgba(242, 208, 122, 0.48);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 240, 190, 0.18);
+}
+
+.hp-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hp-star {
+  position: absolute;
+  color: #FCE29A;
+  font-size: 11px;
+  opacity: 0.7;
+  animation: hpTwinkle 2.8s ease-in-out infinite;
+}
+
+.hp-star.s1 { top: 10px; left: 16px; animation-delay: 0s; }
+.hp-star.s2 { top: 22px; right: 24px; font-size: 13px; animation-delay: 0.7s; }
+.hp-star.s3 { top: 88px; left: 12px; font-size: 9px; animation-delay: 1.3s; }
+.hp-star.s4 { top: 56px; right: 12px; font-size: 9px; animation-delay: 1.9s; }
+.hp-star.s5 { top: 124px; right: 36px; font-size: 11px; animation-delay: 0.4s; }
+
+@keyframes hpTwinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+.hp-hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 11px;
+}
+
+.hp-wizard-bunny-wrap {
+  width: 104px;
+  height: 114px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: hpBunnyFloat 3.2s ease-in-out infinite;
+}
+
+.hp-wizard-bunny {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 6px 12px rgba(4, 10, 28, 0.65));
+}
+
+.hp-wand-star {
+  transform-origin: 138px 52px;
+  animation: hpWandPulse 1.8s ease-in-out infinite;
+}
+
+.hp-wand-halo {
+  animation: hpWandPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes hpBunnyFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes hpWandPulse {
+  0%, 100% { opacity: 0.75; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.14); }
+}
+
+.hp-hero-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.hp-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.hp-pill-gold {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #F6D884, #CFA03B);
+  color: #2A1900;
+}
+
+.hp-pill-blue {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(65, 118, 224, 0.35);
+  border: 1px solid rgba(154, 200, 255, 0.5);
+  color: #D5E8FF;
+}
+
+.hp-hero-title {
+  margin: 0 0 5px;
+  font-size: 17px;
+  line-height: 1.35;
+  color: #FFF7E0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.hp-hero-sub {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #C4D6F5;
+}
+
+.hp-photo-card {
+  position: relative;
+  z-index: 1;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1.5px solid rgba(242, 208, 122, 0.45);
+  margin-bottom: 10px;
+  background: #081026;
+}
+
+.hp-photo-card img {
+  display: block;
+  width: 100%;
+  height: 146px;
+  object-fit: cover;
+}
+
+.hp-photo-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  font-size: 11px;
+  color: #FCE8AE;
+  background: linear-gradient(90deg, rgba(11, 22, 54, 0.96), rgba(22, 41, 92, 0.96));
+  border-top: 1px solid rgba(242, 208, 122, 0.25);
+}
+
+/* Quick-Jump Nav Pills */
+.hp-nav-pills {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.hp-nav-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.hp-nav-pill {
+  flex-shrink: 0;
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 208, 122, 0.48);
+  background: rgba(16, 33, 78, 0.9);
+  color: #FCE9B4;
+  cursor: pointer;
+}
+
+.hp-nav-pill:active {
+  background: rgba(242, 208, 122, 0.24);
+}
+
+/* Section Cards */
+.hp-card {
+  background: rgba(15, 29, 68, 0.88);
+  border: 1.5px solid rgba(242, 208, 122, 0.34);
+  border-radius: 11px;
+  padding: 12px 12px 11px;
+  margin-bottom: 11px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.32);
+}
+
+.hp-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(242, 208, 122, 0.24);
+}
+
+.hp-sec-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  background: linear-gradient(180deg, #F5D57C, #C4912F);
+  color: #1D1200;
+  flex-shrink: 0;
+}
+
+.hp-card-head h2 {
+  margin: 0;
+  font-size: 14px;
+  color: #FCE49E;
+  line-height: 1.35;
+}
+
+.hp-lead {
+  margin: 0 0 9px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #DCE8FF;
+}
+
+.hp-sub-box {
+  background: rgba(9, 19, 48, 0.72);
+  border: 1px solid rgba(140, 184, 255, 0.26);
+  border-radius: 8px;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+}
+
+.hp-sub-box:last-child {
+  margin-bottom: 0;
+}
+
+.hp-sub-accent {
+  border-color: rgba(242, 208, 122, 0.4);
+  background: rgba(25, 42, 88, 0.65);
+}
+
+.hp-sub-title {
+  font-size: 12.5px;
+  color: #9CC8FF;
+  margin-bottom: 5px;
+}
+
+.hp-mini-p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #EDE7D7;
+}
+
+.hp-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12px;
+  line-height: 1.62;
+  color: #F1EBDC;
+}
+
+.hp-list li {
+  margin-bottom: 4px;
+}
+
+.hp-list li:last-child {
+  margin-bottom: 0;
+}
+
+.hp-list strong,
+.hp-lead strong,
+.hp-mini-p strong,
+.hp-alert-gold strong {
+  color: #FFE49E;
+}
+
+.hp-alert-gold {
+  background: rgba(242, 208, 122, 0.13);
+  border: 1px solid rgba(242, 208, 122, 0.5);
+  border-radius: 7px;
+  padding: 7px 9px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #FCE9B4;
+  margin-bottom: 9px;
+}
+
+.hp-steps {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.58;
+  color: #EAE4D5;
+}
+
+.hp-steps li {
+  margin-bottom: 7px;
+}
+
+.hp-steps li:last-child {
+  margin-bottom: 0;
+}
+
+.hp-steps li strong {
+  display: block;
+  color: #9EC9FF;
+  margin-bottom: 1px;
+}
+
+.hp-steps li span strong {
+  display: inline;
+  color: #FFE49E;
+}
+
+/* Route Blocks */
+.hp-route-block {
+  background: rgba(9, 19, 48, 0.68);
+  border: 1px solid rgba(154, 196, 255, 0.25);
+  border-radius: 8px;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+}
+
+.hp-route-block:last-child {
+  margin-bottom: 0;
+}
+
+.hp-route-tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  margin-bottom: 6px;
+}
+
+.hp-route-tag.indoor {
+  background: rgba(74, 125, 232, 0.32);
+  border: 1px solid rgba(145, 193, 255, 0.5);
+  color: #CFE4FF;
+}
+
+.hp-route-tag.outdoor {
+  background: rgba(235, 184, 72, 0.22);
+  border: 1px solid rgba(242, 208, 122, 0.55);
+  color: #FCE49E;
+}
+
+/* Interactive Experiences Grid */
+.hp-interact-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.hp-interact-item {
+  background: rgba(9, 19, 48, 0.75);
+  border: 1px solid rgba(242, 208, 122, 0.26);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.hp-interact-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.hp-interact-name {
+  font-size: 12.5px;
+  color: #FFF3CE;
+}
+
+.hp-tag-free {
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(54, 179, 114, 0.25);
+  border: 1px solid #6BE0A3;
+  color: #A6F7CC;
+  white-space: nowrap;
+}
+
+.hp-tag-paid {
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(242, 184, 75, 0.22);
+  border: 1px solid #F2C36B;
+  color: #FFE4A3;
+  white-space: nowrap;
+}
+
+.hp-interact-item p {
+  margin: 0;
+  font-size: 11.8px;
+  line-height: 1.55;
+  color: #D7E2F7;
+}
+
+/* Dietary Highlights */
+.hp-ok { color: #8EF0B6; }
+.hp-warn { color: #FFD97D; }
+.hp-no { color: #FF9C9C; }
+
+/* Slot Toggle & Timeline */
+.hp-slot-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.hp-slot-tab {
+  flex: 1;
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 7px 6px;
+  border-radius: 7px;
+  border: 1.5px solid rgba(154, 196, 255, 0.35);
+  background: rgba(9, 19, 48, 0.78);
+  color: #BCD3F5;
+  cursor: pointer;
+}
+
+.hp-slot-tab.active {
+  background: linear-gradient(180deg, #F5D57C, #C8932E);
+  border-color: #FFF0B8;
+  color: #211400;
+}
+
+.hp-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hp-tl-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: rgba(9, 19, 48, 0.72);
+  border-left: 3px solid #EBC35B;
+}
+
+.hp-tl-time {
+  font-size: 11.5px;
+  color: #FCE29A;
+  min-width: 42px;
+  flex-shrink: 0;
+}
+
+.hp-tl-desc {
+  font-size: 12px;
+  line-height: 1.52;
+  color: #EFE9DA;
+}
+
+/* Action CTA Row */
+.hp-cta-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.hp-cta-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-decoration: none;
+  font-size: 12.5px;
+  padding: 10px 8px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.hp-cta-gold {
+  background: linear-gradient(180deg, #F8DC88 0%, #CFA03B 100%);
+  color: #251600;
+  border: 1.5px solid #FFF0BE;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.hp-cta-blue {
+  background: linear-gradient(180deg, #3567C4 0%, #1E3E85 100%);
+  color: #FFFFFF;
+  border: 1.5px solid #8CB8FF;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Sticky Bottom Map Nav */
+.hp-footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, #0D1B42 0%, #071029 100%);
+  border-top: 1.5px solid rgba(242, 208, 122, 0.38);
+}
+
+.hp-foot-btn {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(154, 196, 255, 0.45);
+  background: rgba(20, 40, 88, 0.9);
+  color: #DCEAFF;
+  cursor: pointer;
+}
+
+.hp-foot-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.hp-foot-next {
+  border-color: rgba(242, 208, 122, 0.65);
+  background: linear-gradient(180deg, #274896, #18306B);
+  color: #FCE6A6;
+}
+
+.hp-foot-idx {
+  font-size: 11.5px;
+  color: #B4C9EB;
+}

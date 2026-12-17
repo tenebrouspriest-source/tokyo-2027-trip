@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261214" />
+  <link rel="stylesheet" href="styles.css?v=20261217" />
 </head>
 <body>
   <!-- Subtle winter snowfall layer -->
@@ -480,6 +480,346 @@
     </div>
   </div>
 
+  <!-- Deep-Blue Mystical Magic Guide Overlay for Harry Potter Studio Tour Tokyo -->
+  <div id="hpGuideModal" class="hp-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-label="哈利波特影城魔法攻略">
+    <div class="hp-shell">
+      <!-- Sticky Midnight-Gold Top Bar -->
+      <header class="hp-topbar">
+        <button id="hpCloseBtn" class="hp-back-btn" type="button">← 返回地圖</button>
+        <div class="hp-topbar-title">🪄 哈利波特影城攻略</div>
+        <button id="hpVisitedBtn" class="hp-visited-btn" type="button">★ 打卡</button>
+      </header>
+
+      <!-- Scrollable Magical Content -->
+      <div id="hpScrollBody" class="hp-scroll">
+        <!-- Starry Hero with Wizard Mochi Bunny -->
+        <section class="hp-hero">
+          <div class="hp-stars" aria-hidden="true">
+            <span class="hp-star s1">✦</span>
+            <span class="hp-star s2">✧</span>
+            <span class="hp-star s3">✦</span>
+            <span class="hp-star s4">★</span>
+            <span class="hp-star s5">✧</span>
+          </div>
+
+          <div class="hp-hero-top">
+            <!-- Animated Wizard Mochi Bunny SVG (Same Mochi Bunny + Deep-Blue Starry Wizard Hat & Glowing Wand!) -->
+            <div class="hp-wizard-bunny-wrap" aria-hidden="true">
+              <svg class="hp-wizard-bunny" viewBox="0 0 160 175" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="hpHatGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#223E7A"/>
+                    <stop offset="55%" stop-color="#142654"/>
+                    <stop offset="100%" stop-color="#0B1533"/>
+                  </linearGradient>
+                  <radialGradient id="hpWandGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFF9D6" stop-opacity="1"/>
+                    <stop offset="55%" stop-color="#F6C85F" stop-opacity="0.75"/>
+                    <stop offset="100%" stop-color="#F6C85F" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <!-- Soft magical aura under bunny -->
+                <ellipse cx="78" cy="158" rx="34" ry="8" fill="#5A8BFF" opacity="0.28"/>
+                <!-- Tail -->
+                <circle cx="48" cy="132" r="5.5" fill="#FFFFFF" stroke="#3B251B" stroke-width="3.6"/>
+                <!-- Legs -->
+                <path d="M56 134 C53 145, 53 155, 61 156 C69 157, 72 148, 70 135 Z" fill="#FFFFFF" stroke="#3B251B" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M81 134 C80 146, 83 156, 91 156 C99 156, 100 145, 95 133 Z" fill="#FFFFFF" stroke="#3B251B" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Back arm (left side) -->
+                <path d="M47 104 C36 109, 32 118, 39 123 C45 127, 53 120, 55 110 Z" fill="#FFFFFF" stroke="#3B251B" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Bunny Ears peeking out playfully from under wizard hat brim -->
+                <path d="M52 67 C43 44, 57 38, 64 59" fill="#FFFFFF" stroke="#3B251B" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M84 59 C92 38, 106 44, 97 67" fill="#FFFFFF" stroke="#3B251B" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Bunny Body & Head (exact signature Mochi Bunny silhouette!) -->
+                <path d="M47 94 C45 70, 57 56, 75 56 C93 56, 105 70, 103 94 C108 115, 105 139, 75 140 C45 139, 42 115, 47 94 Z" fill="#FFFFFF" stroke="#3B251B" stroke-width="4.8" stroke-linejoin="round"/>
+                <!-- Cozy Ravenclaw-style Deep-Blue & Gold Scarf -->
+                <path d="M51 98 Q75 107 99 98 Q101 106 97 109 Q75 117 53 109 Q49 106 51 98 Z" fill="#1B3978" stroke="#3B251B" stroke-width="3.2" stroke-linejoin="round"/>
+                <path d="M62 103 L66 112 M84 103 L80 112" stroke="#F2D07A" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M81 108 L89 124 L79 126 L74 111 Z" fill="#1B3978" stroke="#3B251B" stroke-width="3" stroke-linejoin="round"/>
+                <line x1="77" y1="119" x2="86" y2="117" stroke="#F2D07A" stroke-width="2.4"/>
+                <!-- Blush Cheeks -->
+                <ellipse cx="59" cy="89" rx="6.6" ry="4" fill="#F9A8BC" opacity="0.88"/>
+                <ellipse cx="91" cy="89" rx="6.6" ry="4" fill="#F9A8BC" opacity="0.88"/>
+                <!-- Sparkly Eyes & Happy Smile -->
+                <circle cx="67" cy="81" r="3.6" fill="#2D1B14"/>
+                <circle cx="65.8" cy="79.8" r="1.2" fill="#FFFFFF"/>
+                <circle cx="83" cy="81" r="3.6" fill="#2D1B14"/>
+                <circle cx="81.8" cy="79.8" r="1.2" fill="#FFFFFF"/>
+                <path d="M69.5 88 Q72.3 92.2 75 88.5 Q77.7 92.2 80.5 88" fill="none" stroke="#3B251B" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Right Arm waving Magic Wand! -->
+                <g class="hp-wand-arm">
+                  <path d="M100 100 C112 94, 118 85, 112 80 C107 76, 98 83, 94 92 Z" fill="#FFFFFF" stroke="#3B251B" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <line x1="111" y1="84" x2="136" y2="56" stroke="#6E4423" stroke-width="4.4" stroke-linecap="round"/>
+                  <line x1="111" y1="84" x2="136" y2="56" stroke="#C8935A" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle class="hp-wand-halo" cx="138" cy="53" r="15" fill="url(#hpWandGlow)"/>
+                  <path class="hp-wand-star" d="M138 44 L140.4 50.2 L147 52 L140.4 53.8 L138 60 L135.6 53.8 L129 52 L135.6 50.2 Z" fill="#FFF3B0" stroke="#D99B26" stroke-width="1.2"/>
+                </g>
+                <!-- Deep-Blue Starry Pointed Wizard Hat sitting on top! -->
+                <g class="hp-wizard-hat">
+                  <!-- Hat Brim -->
+                  <ellipse cx="75" cy="58" rx="34" ry="9" transform="rotate(-7 75 58)" fill="#182F66" stroke="#0B132B" stroke-width="3.6"/>
+                  <!-- Pointed Crown -->
+                  <path d="M51 57 C54 34, 65 18, 79 10 C86 6, 94 12, 87 19 C82 24, 86 38, 97 53 Z" fill="url(#hpHatGrad)" stroke="#0B132B" stroke-width="3.6" stroke-linejoin="round"/>
+                  <!-- Gold Hat Band & Buckle -->
+                  <path d="M53 53 Q75 57 96 49" fill="none" stroke="#EBC35B" stroke-width="5.2" stroke-linecap="round"/>
+                  <rect x="70" y="47" width="10" height="8" rx="1.5" transform="rotate(-6 75 51)" fill="#FFF1B8" stroke="#8F6214" stroke-width="2"/>
+                  <!-- Tiny golden stars embroidered on hat -->
+                  <circle cx="67" cy="34" r="2.2" fill="#FCE28B"/>
+                  <circle cx="78" cy="24" r="1.8" fill="#FCE28B"/>
+                  <path d="M81 36 L82.2 39 L85 40 L82.2 41 L81 44 L79.8 41 L77 40 L79.8 39 Z" fill="#FCE28B"/>
+                </g>
+              </svg>
+            </div>
+
+            <div class="hp-hero-meta">
+              <div class="hp-badge-row">
+                <span class="hp-pill-gold">Day 7 · 1/26 (二)</span>
+                <span class="hp-pill-blue">10:00 / 10:30 場</span>
+              </div>
+              <h1 class="hp-hero-title">東京華納兄弟<br/>哈利波特影城攻略</h1>
+              <p class="hp-hero-sub">魔法帽兔兔領路 · 搭車彩蛋、單向動線、免費互動與不吃牛點餐全收錄！</p>
+            </div>
+          </div>
+
+          <!-- Real Studio Tour Photo Banner -->
+          <div class="hp-photo-card">
+            <img src="assets/photos/hp-studio-tour.webp" alt="東京華納兄弟哈利波特影城" loading="eager" />
+            <div class="hp-photo-caption">
+              <span>✨ 全程 85% 溫暖室內 · 零購物壓力</span>
+              <span>門票約 ¥6,600–7,300</span>
+            </div>
+          </div>
+
+          <!-- Quick-Jump Magic Section Pills -->
+          <nav class="hp-nav-pills" aria-label="攻略快速跳轉">
+            <button type="button" class="hp-nav-pill" data-hp-target="hpSecTransit">🚆 搭車彩蛋</button>
+            <button type="button" class="hp-nav-pill" data-hp-target="hpSecEntry">🚪 進場必做</button>
+            <button type="button" class="hp-nav-pill" data-hp-target="hpSecRoute">🗺️ 室內室外</button>
+            <button type="button" class="hp-nav-pill" data-hp-target="hpSecInteract">✨ 互動裝置</button>
+            <button type="button" class="hp-nav-pill" data-hp-target="hpSecFood">🍗 餐飲無牛</button>
+            <button type="button" class="hp-nav-pill" data-hp-target="hpSecTime">⏰ 時間軸</button>
+          </nav>
+        </section>
+
+        <!-- SECTION 1: Transit & Special Station Decor -->
+        <section id="hpSecTransit" class="hp-card">
+          <div class="hp-card-head">
+            <span class="hp-sec-num">I</span>
+            <h2>🚆 搭車攻略 ＆ 必拍特別車站裝飾</h2>
+          </div>
+          <p class="hp-lead">去程搭<strong>西武線</strong>收集魔法車站裝飾，回程改搭<strong>大江戶線</strong>一車直達東京鐵塔！</p>
+
+          <div class="hp-sub-box">
+            <div class="hp-sub-title">① 去程：西武池袋線 → 豐島園站（約 50 分）</div>
+            <ul class="hp-list">
+              <li><strong>09:00 飯店出發</strong>：搭山手線（神田）或丸之內線至池袋 → 轉乘<strong>西武線往豐島園</strong>（15–17 分，¥207），出站走 2 分即達。</li>
+              <li><strong>必拍 ① 西武池袋 1・2 號月台</strong>：整座改造成倫敦「國王十字車站」紅磚風格！有復古英倫大時鐘、深藍站牌與貓頭鷹剪影，轉車記得留 5–10 分鐘拍照。</li>
+              <li><strong>彩蛋列車</strong>：不定時行駛「Studio Tour Tokyo Express」哈利波特彩繪列車，車身印滿主角三人組與禁忌森林！</li>
+              <li><strong>必拍 ② 西武豐島園站</strong>：月台是深紅復古的「活米村車站」風格，有英國紅電話亭；走出站前廣場還有<strong>公鹿＆母鹿護法雕像</strong>迎賓！</li>
+            </ul>
+          </div>
+
+          <div class="hp-sub-box hp-sub-accent">
+            <div class="hp-sub-title">② 回程：都營大江戶線直達東京鐵塔（33 分）</div>
+            <p class="hp-mini-p">逛完走 2 分鐘改搭<strong>都營大江戶線「豐島園站」</strong>，免轉車 33 分鐘直達<strong>赤羽橋站（¥325）</strong>，一出站剛好接 17:00 東京鐵塔日落藍調！</p>
+          </div>
+        </section>
+
+        <!-- SECTION 2: Entry Flow & 4 Must-Dos -->
+        <section id="hpSecEntry" class="hp-card">
+          <div class="hp-card-head">
+            <span class="hp-sec-num">II</span>
+            <h2>🚪 進場動線 ＆ 行前必做 4 件事</h2>
+          </div>
+          <div class="hp-alert-gold">
+            ⚠️ 展區為<strong>單向動線</strong>（不能走回頭路、不可中途離館），無停留上限，建議抓 <strong>4.5–5.5 小時</strong>慢慢逛！
+          </div>
+          <ol class="hp-steps">
+            <li>
+              <strong>入場緩衝與大廳開門時間</strong>
+              <span>一般場次（如 10:00／10:30）可提前 <strong>1 小時</strong>進大廳；若是 <strong>09:00 首場</strong>則提前 30 分（08:30）開門。入場容許票面時間後 <strong>30 分鐘內</strong>進展區（10:00 票最晚 10:30 進場即可）。</span>
+            </li>
+            <li>
+              <strong>1F 免費寄放厚重冬衣（Cloakroom）</strong>
+              <span>全館 85% 都是溫暖室內！進場前把厚重羽絨衣與大背包免費寄放在入口人工寄物處，只穿輕便外套逛展拍照最俐落。</span>
+            </li>
+            <li>
+              <strong>先掃「互動體驗 QR Code」註冊</strong>
+              <span>進大廳前先用手機掃牆上 QR Code 註冊免費帳號（記得截圖！），後面玩互動裝置前刷一下就能把影片免費存回手機。</span>
+            </li>
+            <li>
+              <strong>紀念品購買策略（超重要！）</strong>
+              <span>大廳全球最大主商店<strong>參觀前、參觀完都能逛</strong>，一般伴手禮留到最後再買就好！但後半段 <strong>9¾ 月台旁的「鐵路商店」</strong>在單向展區內無法折返，看到喜歡的特快車限定款記得當場結帳！</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- SECTION 3: Indoor & Outdoor Route -->
+        <section id="hpSecRoute" class="hp-card">
+          <div class="hp-card-head">
+            <span class="hp-sec-num">III</span>
+            <h2>🗺️ 室內 ＆ 室外完整參觀順序</h2>
+          </div>
+
+          <div class="hp-route-block">
+            <div class="hp-route-tag indoor">前半段・室內展區（約 1.5–2 小時）</div>
+            <ul class="hp-list">
+              <li><strong>霍格華茲大廳</strong>：親手推開巨型木門！1:1 四學院長桌、分類帽與教授席（此區會控管梯次，進場先抓緊 10–15 分拍照）。</li>
+              <li><strong>會動的樓梯</strong>：真實旋轉的大理石階梯＋整面會動的肖像畫互動牆。</li>
+              <li><strong>學院與教室區</strong>：葛來分多＆史萊哲林交誼廳、男生宿舍、鄧不利多校長室、會自己攪拌的魔藥學教室、黑魔法防禦術教室。</li>
+              <li><strong>禁忌森林</strong>：對巨型鷹馬「巴嘴」鞠躬、八眼巨蛛阿辣哥、召喚護法擊退催狂魔！</li>
+            </ul>
+          </div>
+
+          <div class="hp-route-block">
+            <div class="hp-route-tag outdoor">中段・室外外景區 ＋ 午餐（約 1–1.5 小時）</div>
+            <ul class="hp-list">
+              <li><strong>戶外片場拍照</strong>：水蠟樹街 4 號（可走進德思禮家看滿天飛舞的入學信＆樓梯下儲藏室！）、海格小屋、三層紫色騎士公車、霍格華茲木橋、天狼星重機、巨型巫師棋。</li>
+              <li><strong>Backlot Café ＆ 奶油啤酒吧</strong>：中點站吃午餐、喝奶油啤酒、沖洗紀念杯帶回家！</li>
+            </ul>
+          </div>
+
+          <div class="hp-route-block">
+            <div class="hp-route-tag indoor">後半段・室內展區（約 1.5–2 小時）</div>
+            <ul class="hp-list">
+              <li><strong>9¾ 月台 ＆ 霍格華茲特快車</strong>：拍半截推車撞牆照、走進真實紅色蒸汽火車車廂，順逛鐵路限定商店。</li>
+              <li><strong>倫敦魔法部（東京獨家！）</strong>：倫敦影城沒有的超巨型墨綠磁磚大廳，必玩飛路粉煙囪入場特效！</li>
+              <li><strong>電影特效＆斜角巷</strong>：音效生物模型、騎掃帚綠幕區 → 漫步石板路「斜角巷」（古靈閣、奧利凡德、衛氏法寶店）。</li>
+              <li><strong>壓軸：1:24 巨型霍格華茲城堡模型</strong>：欣賞日夜星光燈光秀 → 出口直通全球最大魔法主商店！</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- SECTION 4: Interactive Experiences -->
+        <section id="hpSecInteract" class="hp-card">
+          <div class="hp-card-head">
+            <span class="hp-sec-num">IV</span>
+            <h2>✨ 必玩互動裝置（免費 vs. 付費）</h2>
+          </div>
+          <div class="hp-interact-grid">
+            <div class="hp-interact-item">
+              <div class="hp-interact-top">
+                <span class="hp-interact-name">🖼️ 會動的肖像畫</span>
+                <span class="hp-tag-free">免費下載</span>
+              </div>
+              <p>位在會動的樓梯區！擺出魔法動作，系統會把你們合成進牆上畫框裡動起來。</p>
+            </div>
+            <div class="hp-interact-item">
+              <div class="hp-interact-top">
+                <span class="hp-interact-name">🏆 魁地奇加油觀眾</span>
+                <span class="hp-tag-free">免費下載</span>
+              </div>
+              <p>工作人員帶動全場演戲歡呼閃躲搏格，直接剪進正式電影片段超好笑！</p>
+            </div>
+            <div class="hp-interact-item">
+              <div class="hp-interact-top">
+                <span class="hp-interact-name">🔥 魔法部飛路粉煙囪</span>
+                <span class="hp-tag-free">免費下載</span>
+              </div>
+              <p>東京限定！走進巨型綠色壁爐拍出冒著綠煙登場的帥氣慢動作特效片。</p>
+            </div>
+            <div class="hp-interact-item">
+              <div class="hp-interact-top">
+                <span class="hp-interact-name">🦌 召喚護法抗催狂魔</span>
+                <span class="hp-tag-free">免費體驗</span>
+              </div>
+              <p>禁忌森林內揮手／揮魔杖，螢幕會亮起發光護法驅散催狂魔！</p>
+            </div>
+            <div class="hp-interact-item">
+              <div class="hp-interact-top">
+                <span class="hp-interact-name">🧹 騎掃帚綠幕 ＆ 通緝令</span>
+                <span class="hp-tag-paid">買檔約 ¥4,000+</span>
+              </div>
+              <p>跨上掃帚飛越倫敦＋拍《預言家日報》通緝海報（體驗免費、禁手機拍，可看完預覽再決定要不要買檔）。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 5: Food & Non-Beef Guide -->
+        <section id="hpSecFood" class="hp-card">
+          <div class="hp-card-head">
+            <span class="hp-sec-num">V</span>
+            <h2>🍗 餐飲攻略 ＆ 男友不吃牛安心選</h2>
+          </div>
+
+          <div class="hp-sub-box">
+            <div class="hp-sub-title">🍽️ 中點站：Backlot Café（午餐首選）</div>
+            <ul class="hp-list">
+              <li><span class="hp-ok">✅ 赫夫帕夫餐</span>：<strong>香草烤雞</strong>（約 ¥2,900–¥2,950）— 無牛最推、份量飽滿！</li>
+              <li><span class="hp-ok">✅ 雷文克勞餐</span>：<strong>英式魚派／海鮮焗飯</strong>（約 ¥2,800–¥3,000）— 濃郁白醬超暖胃！</li>
+              <li><span class="hp-warn">⚠️ 史萊哲林餐</span>：會依季節在「豬肉香腸配薯泥」與「燉牛肉」間輪替，點前請確認當日菜單！</li>
+              <li><span class="hp-no">❌ 葛來分多餐</span>：烤牛肉（Roast Beef），直接跳過。</li>
+              <li><span class="hp-ok">✅ 其他無牛輕食＆甜點</span>：英式炸魚薯條（¥1,800）、酪乳炸雞（¥1,500）、南瓜濃湯（¥650）、超萌<strong>嘿美白色蛋糕</strong>（約 ¥1,500–¥1,700）。</li>
+            </ul>
+          </div>
+
+          <div class="hp-sub-box">
+            <div class="hp-sub-title">🍺 戶外區：全球最大奶油啤酒吧（無酒精）</div>
+            <p class="hp-mini-p">焦糖奶油風味氣泡飲（約 ¥1,100–¥1,250）。喝完別丟杯子！吧台旁有專屬<strong>「紀念杯沖洗台」</strong>，洗乾淨擦乾就能把印有標誌的杯子直接帶回家！</p>
+          </div>
+
+          <div class="hp-sub-box">
+            <div class="hp-sub-title">☕ 大廳區：Food Hall ＆ 青蛙咖啡廳</div>
+            <p class="hp-mini-p">入館前或離場前皆可用餐！供應英式炸魚薯條、烤雞派、巧克力蛙造型甜點與學院拿鐵。</p>
+          </div>
+        </section>
+
+        <!-- SECTION 6: Interactive 10:00 vs 09:00 Timeline Switcher -->
+        <section id="hpSecTime" class="hp-card">
+          <div class="hp-card-head">
+            <span class="hp-sec-num">VI</span>
+            <h2>⏰ Day 7 專屬時間軸（點選切換）</h2>
+          </div>
+
+          <div class="hp-slot-tabs" role="tablist" aria-label="入場時段方案切換">
+            <button type="button" class="hp-slot-tab active" data-slot="1000" role="tab" aria-selected="true">🌟 10:00 場（推薦睡飽）</button>
+            <button type="button" class="hp-slot-tab" data-slot="0900" role="tab" aria-selected="false">⚡ 09:00 首場（空景）</button>
+          </div>
+
+          <!-- 10:00 Recommended Timeline -->
+          <div id="hpSlot1000" class="hp-timeline">
+            <div class="hp-tl-row"><span class="hp-tl-time">08:00</span><span class="hp-tl-desc">睡飽起床、飯店悠閒吃早餐（避開早高峰！）</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">09:00</span><span class="hp-tl-desc">日本橋曼迪出發 → 池袋轉西武線（1・2 號月台拍國王十字車站裝飾）</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">09:57</span><span class="hp-tl-desc">抵豐島園站拍活米村月台＆鹿護法雕像，走 2 分抵影城</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">10:00</span><span class="hp-tl-desc">入大廳 → 1F 免費寄放冬衣 → 掃 QR Code → 10:15 進場開逛前半段</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">12:30</span><span class="hp-tl-desc">戶外外景區拍照 → 12:45 Backlot Café 無牛午餐 ＋ 奶油啤酒洗杯子</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">14:00</span><span class="hp-tl-desc">後半段（9¾ 月台 → 東京獨家魔法部 → 特效＆斜角巷 → 巨型城堡）</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">15:30</span><span class="hp-tl-desc">出口逛全球最大主商店買戰利品 → 領回 1F 冬衣</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">16:25</span><span class="hp-tl-desc">搭大江戶線 33 分直達赤羽橋 → 17:00 東京鐵塔藍調 ＆ 19:15 Pizza 4P's！</span></div>
+          </div>
+
+          <!-- 09:00 First Slot Timeline -->
+          <div id="hpSlot0900" class="hp-timeline hidden">
+            <div class="hp-tl-row"><span class="hp-tl-time">07:35</span><span class="hp-tl-desc">日本橋曼迪出發 → 池袋轉西武線（往豐島園方向很空，順拍月台裝飾）</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">08:30</span><span class="hp-tl-desc">首場大廳開門（僅提前 30 分）→ 安檢、免費寄冬衣、掃 QR Code</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">09:00</span><span class="hp-tl-desc">當日第一批進場！空景王者拍爆大廳、移動樓梯與禁忌森林</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">11:30</span><span class="hp-tl-desc">提早進 Backlot Café 吃午餐免排隊 ＋ 喝奶油啤酒＆洗紀念杯</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">12:45</span><span class="hp-tl-desc">後半段（9¾ 月台 → 魔法部 → 斜角巷 → 巨型城堡）→ 14:15 逛主商店</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">14:40</span><span class="hp-tl-desc">搭大江戶線直達赤羽橋（15:15 抵）— 下午多出 2 小時黃金空檔！</span></div>
+            <div class="hp-tl-row"><span class="hp-tl-time">15:30</span><span class="hp-tl-desc">🌟 Bonus 推薦：加逛麻布台之丘「teamLab Borderless」或登東京鐵塔看日落，再接 19:15 Pizza 4P's！</span></div>
+          </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="hp-cta-row">
+          <a href="https://www.google.com/maps/search/?api=1&query=Warner+Bros+Studio+Tour+Tokyo+The+Making+of+Harry+Potter" target="_blank" rel="noopener noreferrer" class="hp-cta-btn hp-cta-gold">
+            📍 開啟 Google Maps
+          </a>
+          <a href="https://www.wbstudiotour.jp/en/tickets/" target="_blank" rel="noopener noreferrer" class="hp-cta-btn hp-cta-blue">
+            🎟️ 官方網站購票
+          </a>
+        </div>
+      </div>
+
+      <!-- Sticky Midnight-Gold Bottom Navigation -->
+      <footer class="hp-footer">
+        <button id="hpPrevSpotBtn" class="hp-foot-btn" type="button">◀ 上一站</button>
+        <span id="hpSpotIndexLabel" class="hp-foot-idx">38 / 55</span>
+        <button id="hpNextSpotBtn" class="hp-foot-btn hp-foot-next" type="button">下一站 next ▶</button>
+      </footer>
+    </div>
+  </div>
+
   <!-- RO Quest Log / Full 8-Day Itinerary Drawer -->
   <div id="listDrawer" class="drawer-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
     <div class="drawer-panel">
@@ -494,6 +834,6 @@
   </div>
 
   <script src="data/itinerary.js?v=20261216c"></script>
-  <script src="app.js?v=20261214"></script>
+  <script src="app.js?v=20261217"></script>
 </body>
 </html>
