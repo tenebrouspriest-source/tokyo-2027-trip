@@ -628,7 +628,7 @@ window.TRIP_SPOTS = [
     photoBg: "#9F2329",
     transit: "🚶 Sunshine City Annex B1F（從 Nitori 旁地下道電扶梯入場，1F 為出口）",
     summary: "走進立體還原的吉伊卡哇世界！從漫畫經典名場面造景、互動小遊戲到園區獨賣限定商品，每個轉角都能讓手機拍到沒電。沉浸在吉伊、小八跟兔兔的療癒宇宙裡，完全忘記外面是寒冷的一月！",
-    tips: "【已預約】館內為單向動線、且全園採無現金支付（請備妥信用卡或交通卡／電子支付）。",
+    tips: "【已預約 15:00 · 2 成人】入場須出示「完整 PDF 憑證（不接受螢幕截圖！）」＋「有效護照」，兩人須同時入場；館內無置物櫃、全園無現金支付、禁止帶自拍棒。",
     mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJVVUVUG-NGGAR5qwJWU8SzW0"
   },
   {
@@ -1337,14 +1337,15 @@ window.TRIP_SPOTS = [
     shortName: "河口湖纜車",
     icon: "🚡",
     category: "experience",
+    booked: true,
     photo: "assets/photos/fuji-ropeway.webp",
-    transit: "🚶 07:10 飯店步行 12–15 分至東京車站集合 → 07:30 Klook 140085 專車出發（預計 18:00 回程）",
+    transit: "🚶 07:00 飯店步行 15–18 分至「新丸之內大廈 BEAMS 招牌下 1F（丸之內 1-5-1，可搜 STAND T）」集合 → 07:30 中文導遊專車出發",
     summary: "富士山全景一日遊的第一個重頭戲（停留 1 小時 20 分）！直接搭乘方案贈送的河口湖全景纜車緩緩攀上天上山公園，腳下湛藍湖面逐漸展開，山頂展望台更是 360 度無死角正對白雪覆頂的雄偉富士山！1/25 完全避開 12 月檢修期，還能拍可愛的狸貓與兔子茶屋造景。",
-    tips: "河口湖體感溫度比東京市區低 5–8°C，羽絨衣、防風毛帽、手套跟暖暖包這天全副武裝就對了！",
+    tips: "【已預約 2 人 · 含免費纜車來回票】前一天（1/24）18:00 會寄導遊資訊 Email（記得查垃圾信箱）；河口湖比市區冷 5–8°C，暖暖包跟防風帽必帶！",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E5%8F%A3%E6%B9%96+%E5%AF%8C%E5%A3%AB%E5%B1%B1%E3%83%91%E3%83%8E%E3%83%A9%E3%83%9E%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4",
     extraLinks: [
-      { label: "🎟️ Klook 140085 行程頁", url: "https://www.klook.com/zh-TW/activity/140085-mount-fuji-in-depth-panoramic-day-tour-from-tokyo/" },
-      { label: "📍 東京車站集合點", url: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJC3Cf2PuLGGAROO00ukl8JwA" }
+      { label: "📍 集合點：新丸之內大廈 BEAMS (STAND T)", url: "https://www.google.com/maps/search/?api=1&query=STAND+T+Marunouchi+1-5-1+Tokyo" },
+      { label: "🎟️ Klook 140085 行程頁", url: "https://www.klook.com/zh-TW/activity/140085-mount-fuji-in-depth-panoramic-day-tour-from-tokyo/" }
     ]
   },
   {
@@ -1461,15 +1462,16 @@ window.TRIP_SPOTS = [
     id: "hp-studio-tour",
     moveMode: "train",
     day: 7,
-    time: "10:00",
+    time: "09:00",
     name: "東京華納兄弟 哈利波特影城",
     shortName: "哈利波特影城",
     icon: "🪄",
     category: "experience",
+    booked: true,
     photo: "assets/photos/hp-studio-tour.webp",
-    transit: "🚆 09:00 飯店出發 → 池袋轉西武池袋線（15 分 ¥207）直達「豐島園站」（車站月台就是國王十字車站風格！）",
-    summary: "取代 Outlet 的超神行程！不用忍受海風吹襲、零購物壓力，整整 5 小時沉浸在 1:1 電影實景打造的魔法世界裡——親手推開霍格華茲大廳大門、走過會動的樓梯與禁忌森林、登上 9¾ 月台蒸汽特快車、在魔法部與斜角巷穿梭，最後站在巨型霍格華茲城堡模型前看日夜燈光變換，每個細節都讓人起雞皮疙瘩！",
-    tips: "全館採事前預約制（2027/1/26 週二正常營業，成人票約 ¥6,600–7,300）。建議預訂 10:30 場次並提前到 1F 免費寄放厚重羽絨衣，館內互動拍照記得先掃 QR Code 綁定免費下載影片！",
+    transit: "🚆 07:35 飯店出發 → 池袋轉西武池袋線（15 分 ¥207）直達「豐島園站」→ 08:30 入大廳（最晚 08:40 抵入口！）",
+    summary: "已訂妥 09:00 首場（空景王者）！整整 5 小時沉浸在 1:1 電影實景打造的魔法世界裡——霍格華茲大廳、會動的樓梯、禁忌森林、9¾ 月台特快車、東京獨家魔法部、斜角巷與巨型城堡模型，點開即看完整深藍魔法攻略！",
+    tips: "【已預約 09:00 首場 · 2 成人 · 含免費 ¥1,000 購物券】最晚 08:40 抵達入口！購物券於 Main Shop 或鐵路商店結帳出示 Klook App 折抵（單筆滿 ¥1,000）。",
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Warner+Bros+Studio+Tour+Tokyo+The+Making+of+Harry+Potter",
     extraLinks: [
       { label: "🎟️ 哈利波特影城官網購票", url: "https://www.wbstudiotour.jp/en/tickets/" }
