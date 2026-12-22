@@ -1258,15 +1258,15 @@
       modalCandidates.innerHTML = spot.candidates
         .map(
           (c) => `
-          <div class="candidate-item">
+          <div class="candidate-item${c.highlight ? " is-highlight" : ""}">
             <div class="candidate-head">
               <span class="candidate-name">${c.name}</span>
-              <span class="candidate-score">★ ${c.score}</span>
+              ${c.badge ? `<span class="candidate-score${c.highlight ? " is-highlight" : ""}">${c.badge}</span>` : c.score ? `<span class="candidate-score">★ ${c.score}</span>` : ""}
             </div>
             <p class="candidate-desc">${c.desc}</p>
             <div class="candidate-links">
-              <a href="${c.mapUrl}" target="_blank" rel="noopener noreferrer" class="mini-link-btn">📍 Google Maps</a>
-              <a href="${c.tabelogUrl}" target="_blank" rel="noopener noreferrer" class="mini-link-btn tb">🍽️ Tabelog</a>
+              ${c.mapUrl ? `<a href="${c.mapUrl}" target="_blank" rel="noopener noreferrer" class="mini-link-btn">📍 Google Maps</a>` : ""}
+              ${c.tabelogUrl ? `<a href="${c.tabelogUrl}" target="_blank" rel="noopener noreferrer" class="mini-link-btn tb">🍽️ Tabelog</a>` : ""}
             </div>
           </div>`
         )

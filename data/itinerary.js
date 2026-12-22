@@ -68,7 +68,7 @@ window.TRIP_DAYS = [
     date: "1/23",
     weekday: "六",
     shortZone: "原宿澀谷",
-    theme: "明治神宮・原宿表參道・澀谷",
+    theme: "明治神宮・表參道調香・青山澀谷",
     emoji: "🛍️",
     biome: "harajuku",
     bgFrom: "#CDE6C8",
@@ -761,32 +761,79 @@ window.TRIP_SPOTS = [
     mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJW40URLuMGGARgo4q_fJdYsA"
   },
   {
-    id: "hp-harajuku",
+    id: "omotesando-main",
     moveMode: "walk",
     day: 4,
-    time: "10:45",
-    name: "原宿哈利波特旗艦店",
-    shortName: "哈利波特店",
-    icon: "🪄",
+    time: "11:00",
+    name: "原宿・表參道必逛巡禮",
+    shortName: "表參道巡禮",
+    icon: "🛍️",
     category: "shop",
     photo: "assets/photos/hp-harajuku.webp",
-    transit: "🚶 從東鄉神社步行約 6–8 分鐘（11:00 開門）",
-    summary: "以「禁忌森林」為靈感打造的兩層樓魔法旗艦店，一推門就像闖進神秘樹林！店裡網羅了原宿限定魔法周邊、魔杖與四學院服飾，也能先來一杯甜香的奶油啤酒替 Day 7 影城行程暖身。",
-    tips: "因為 Day 7 會去超完整的哈利波特影城，原宿店建議輕鬆快閃 30–40 分，鎖定原宿限定小物與打卡拍照就好！",
-    mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJB88UHACNGGARUkPYerZYTDU"
+    photos: [
+      "assets/photos/hp-harajuku.webp",
+      "assets/photos/kiddy-land-harajuku.webp",
+      "assets/photos/omotesando-scent.webp"
+    ],
+    transit: "🚶 從東鄉神社步行 6–8 分進原宿表參道商圈，午餐前後一路往東順逛到 13:55 調香工作室",
+    summary: "把原宿到表參道最精華的旗艦店一次打包！上方先標出四間重點必逛（哈利波特、Kiddy Land、BYREDO、鬼塚虎），下方則是順路可逛的質感選物與香氛名店，邊逛邊往東走剛好接 14:00 調香體驗完全不繞路。",
+    tips: "11:00 先快閃哈利波特店（因 Day 7 會去影城，這裡鎖定原宿限定就好），接著去吃午餐避開週六人潮，吃完再慢慢逛向表參道！",
+    mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJB88UHACNGGARUkPYerZYTDU",
+    candidates: [
+      {
+        name: "🪄 原宿哈利波特旗艦店",
+        badge: "★ 重點必逛",
+        highlight: true,
+        desc: "11:00 開門！以「禁忌森林」為主題的兩層樓魔法店，鎖定原宿限定小物、魔杖＆拍照快閃 30–35 分。",
+        mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJB88UHACNGGARUkPYerZYTDU"
+      },
+      {
+        name: "🧸 Kiddy Land 原宿店",
+        badge: "★ 重點必逛",
+        highlight: true,
+        desc: "表參道超好挖寶的角色玩具聖地！吉伊卡哇、拉拉熊、Snoopy、三麗鷗與限定聯名周邊通通找得到。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=KIDDY+LAND+%E5%8E%9F%E5%AE%BF%E5%BA%97"
+      },
+      {
+        name: "🧴 BYREDO 表參道旗艦店",
+        badge: "★ 重點必逛",
+        highlight: true,
+        desc: "瑞典極簡奢華香氛日本首間旗艦店！除了招牌中性木質調香水，還能順逛很有設計感的墨鏡與皮件小物。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=BYREDO+Tokyo+Omotesando"
+      },
+      {
+        name: "👟 Onitsuka Tiger 鬼塚虎 表參道店",
+        badge: "★ 重點必逛",
+        highlight: true,
+        desc: "全日本款式最齊全的旗艦店之一，經典日本製鞋款與表參道限定配色都值得進去試穿。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Onitsuka+Tiger+Omotesando"
+      },
+      {
+        name: "🎨 GYRE 商場（MoMA Design Store ＆ HAY TOKYO）",
+        badge: "順路推薦",
+        desc: "3F 是紐約現代美術館官方設計選物店、B1 是丹麥北歐居家設計 HAY，創意小物超有質感。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=GYRE+Omotesando"
+      },
+      {
+        name: "✨ LV 表參道・Aesop・SHIRO・表參道 Hills",
+        badge: "順路推薦",
+        desc: "表參道大道沿途必經的建築與質感香氛名店，有空檔都能輕鬆轉進去逛一圈。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Omotesando+Hills+Tokyo"
+      }
+    ]
   },
   {
     id: "harajuku-lunch",
     moveMode: "walk",
     day: 4,
-    time: "11:30",
+    time: "11:35",
     name: "原宿・表參道午餐（3 間精選）",
-    shortName: "原宿午餐",
+    shortName: "原宿表參道午餐",
     icon: "🍽️",
     category: "meal-choice",
     photo: "assets/photos/food-menchirashi.webp",
-    transit: "🚶 原宿～表參道周邊步行範圍內（提早 11:30 吃避開週六尖峰）",
-    npcPrompt: "逛完原宿哈利波特提早補充體力囉！幫你們挑了邁泉錢湯炸豬排、貓街爆紅讚岐烏龍麵「麺散」，以及表參道銘柄豚百名店「tonkatsu.jp」，想吃哪一間？",
+    transit: "🚶 原宿～表參道周邊步行範圍內（提早吃避開週六尖峰，準時銜接 13:55 調香報到）",
+    npcPrompt: "逛完原宿哈利波特提早補充體力，才不會卡到 14:00 調香課！幫你們挑了邁泉錢湯炸豬排、貓街讚岐烏龍麵「麺散」，以及表參道銘柄豚百名店「tonkatsu.jp」，想吃哪一間？",
     mealChoices: [
       {
         name: "邁泉 青山本店（とんかつ まい泉）",
@@ -794,8 +841,8 @@ window.TRIP_SPOTS = [
         icon: "🥩",
         score: "3.43",
         photo: "assets/photos/food-maisen.webp",
-        summary: "表參道站步行約 3 分鐘！由昭和時期歷史錢湯（澡堂）改建的挑高復古空間，主打入口即化的黑豚里肌與腰內肉炸豬排定食。",
-        tips: "週六營業 11:00–21:00，提早 11:30 前往最不容易排太久。",
+        summary: "表參道站步行約 3 分鐘（離 ann fragrance 調香工作室超近！）由昭和時期歷史錢湯（澡堂）改建的挑高復古空間，主打入口即化的黑豚里肌與腰內肉炸豬排定食。",
+        tips: "週六營業 11:00–21:00，提早前往最不容易排太久。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4+%E3%81%BE%E3%81%84%E6%B3%89+%E9%9D%92%E5%B1%B1%E6%9C%AC%E5%BA%97&query_place_id=ChIJa2mnui2NGGAR7z4tvWkl7HM",
         tabelogUrl: "https://tabelog.com/tokyo/A1306/A130602/13001850/"
       },
@@ -805,8 +852,8 @@ window.TRIP_SPOTS = [
         icon: "🍜",
         score: "3.57",
         photo: "assets/photos/food-menchirashi.webp",
-        summary: "原宿貓街旁步行 3 分（離哈利波特店與 Chiikawa Bakery 超近）！堅持現打現切現煮的超人氣讚岐烏龍麵，招牌奶油培根釜玉烏龍麵與現炸天婦羅完全無牛肉！",
-        tips: "週六 11:30–22:30，11:30 一開門去剛剛好接 13:30 Chiikawa Bakery。",
+        summary: "原宿貓街旁步行 3 分（離哈利波特店與 Kiddy Land 超近）！堅持現打現切現煮的超人氣讚岐烏龍麵，招牌奶油培根釜玉烏龍麵與現炸天婦羅完全無牛肉！",
+        tips: "週六 11:30–22:30，11:30 一開門吃飽後剛好一路往東逛表參道去調香！",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E6%95%A3+%E5%8E%9F%E5%AE%BF",
         tabelogUrl: "https://tabelog.com/tokyo/A1306/A130601/13225567/"
       },
@@ -816,61 +863,90 @@ window.TRIP_SPOTS = [
         icon: "🥩",
         score: "3.69",
         photo: "assets/photos/food-tonkatsujp.webp",
-        summary: "表參道站步行僅 2 分鐘的 Tabelog 炸豬排百名店！每日嚴選全日本各地夢幻「銘柄豚」（如 TOKYO X、鹿兒島黑豚等）低溫慢炸，肉汁甜美細緻，純豬肉專賣零牛肉！",
-        tips: "週六午餐 11:00–15:00（L.O. 14:30，週一二公休）；人氣高建議提早前往或先抽整理券。",
+        summary: "表參道站步行僅 2 分鐘的 Tabelog 炸豬排百名店（離 ann fragrance 只要走 5 分鐘！）每日嚴選全日本各地夢幻「銘柄豚」低溫慢炸，肉汁甜美細緻，純豬肉專賣零牛肉！",
+        tips: "週六午餐 11:00–15:00（L.O. 14:30）；人氣高建議提早前往或先抽整理券。",
         mapUrl: "https://www.google.com/maps/search/?api=1&query=tonkatsu.jp+%E8%A1%A8%E5%8F%82%E9%81%93",
         tabelogUrl: "https://tabelog.com/tokyo/A1306/A130602/13264557/"
       }
     ]
   },
   {
-    id: "chiikawa-bakery",
+    id: "ann-fragrance",
     moveMode: "walk",
     day: 4,
-    time: "13:30",
-    name: "Chiikawa Bakery ＆ Kiddy Land 原宿店",
-    shortName: "吉伊卡哇麵包店",
-    icon: "🥐",
-    category: "food",
-    photo: "assets/photos/chiikawa-bakery.webp",
-    photos: [
-      "assets/photos/chiikawa-bakery.webp",
-      "assets/photos/kiddy-land-harajuku.webp"
-    ],
-    transit: "🚶 東急 Plaza 表參道「Omokado」3F",
-    summary: "被剛出爐的麵包香氣跟吉伊卡哇包圍的夢幻烘焙坊！一個個精緻到讓人捨不得咬下去的角色造型麵包，搭配麵包師傅造型限定玩偶，光看櫥窗嘴角就忍不住上揚；採買完再順路逛逛表參道超好挖寶的 Kiddy Land 原宿店。",
-    tips: "提醒：Chiikawa Bakery 採事前抽選／預約入場制，出發前務必先完成登記！",
-    mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJjVBFKQCNGGAR-h5Nbcf108s"
+    time: "14:00",
+    name: "ann fragrance 表參道：客製化調香體驗",
+    shortName: "客製調香體驗",
+    icon: "🧪",
+    category: "experience",
+    booked: true,
+    photo: "assets/photos/omotesando-scent.webp",
+    transit: "🚶 13:55 務必提前 5 分鐘抵達（表參道站步行約 5 分，神宮前 5-48-3 プロスパー青山 3F）",
+    summary: "專屬於你們兩人的東京記憶香氣！在超有質感的 ann fragrance 表參道工作室裡，由調香師協助從數十種精選香調中自由搭配比例，親手調製出兩瓶 100ml 獨一無二的客製化香水，還能選瓶身顏色與印上專屬紀念標籤！",
+    tips: "【已確認預約 2 名 · 100ml 方案】課程時間 14:00–15:00；請務必 13:55 前報到（遲到或未出席恕不退款，2027/01/22 14:00 前可免費取消）。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=ann+fragrance+%E8%A1%A8%E5%8F%82%E9%81%93+%E7%A5%9E%E5%AE%AE%E5%89%8D5-48-3"
   },
   {
-    id: "omotesando-scent",
+    id: "aoyama-stroll",
     moveMode: "walk",
     day: 4,
-    time: "14:30",
-    name: "原宿・表參道香氛 ＆ 旗艦店巡禮",
-    shortName: "表參道香氛",
-    icon: "🧴",
+    time: "15:00",
+    name: "青山區質感巡禮（＆ 15:00 抽 Chiikawa Bakery）",
+    shortName: "青山區巡禮",
+    icon: "🎒",
     category: "shop",
     photo: "assets/photos/omotesando-scent.webp",
-    transit: "🚶 表參道與裏原宿一帶步行巡禮",
-    summary: "午後的表參道最適合來場有質感的香氣巡禮！首推去 Le Labo 原宿店試聞只有東京才買得到的限定木質香「Gaiac 10 癒創木」，現場還能客製化列印專屬姓名與旅行日期標籤；沿途再慢慢逛過鬼塚虎、LV 表參道、Aesop 與 SHIRO，把東京冬天的氣味帶回家。",
-    tips: "Le Labo 客製標籤可以印上「2027 TOKYO」或兩人的名字縮寫，超有紀念意義！",
-    mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJi-Meh76NGGARYcv5YKcObT0"
-  },
-  {
-    id: "cat-street",
-    moveMode: "walk",
-    day: 4,
-    time: "16:00",
-    name: "貓街（Cat Street）散步往澀谷",
-    shortName: "貓街散步",
-    icon: "🐾",
-    category: "scenic",
-    photo: "assets/photos/cat-street.webp",
-    transit: "🚶 裏原宿行人徒步小巷步行約 20–30 分直通澀谷宮下公園",
-    summary: "離開寬敞的表參道大道，轉進車流稀少的「貓街」就像打開原宿的隱藏地圖！蜿蜒的徒步小巷兩旁藏著獨立選品店、古著店、潮牌與外帶咖啡吧，兩個人手拿一杯熱咖啡邊走邊聊，不知不覺就能一路悠閒散步到澀谷。",
-    tips: "這段路平緩好走、幾乎沒有車，非常適合午後放慢腳步享受東京街頭日常。",
-    mapUrl: "https://www.google.com/maps/search/?api=1&query=Cat+Street+Harajuku+Shibuya+Tokyo"
+    photos: [
+      "assets/photos/omotesando-scent.webp",
+      "assets/photos/chiikawa-bakery.webp",
+      "assets/photos/cat-street.webp"
+    ],
+    transit: "🚶 調香結束就在青山區核心！逛完 16:15 可從表參道站搭銀座線／半藏門線 1 站（2 分 ¥178）直達澀谷，或沿貓街散步 15–18 分往澀谷",
+    summary: "做完香水一走出門就是質感爆棚的青山區！先逛下方 Highlight 的四間必去愛店（男友最愛 PORTER 總店、個人愛店 TAMBURINS、Le Labo 青山與 Found MUJI）；15:00 同步線上搶看看 Chiikawa Bakery 釋出整理券，有抽到就散步 10 分鐘去東急 Plaza 補貨！",
+    tips: "15:00 準時開手機抽 Chiikawa Bakery 整理券！沒抽到就悠閒逛完青山愛店再搭地鐵 1 站或走貓街去澀谷。",
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=PORTER+FLAGSHIP+STORE+Omotesando",
+    candidates: [
+      {
+        name: "🎒 PORTER 表參道旗艦店（吉田包總店）",
+        badge: "★ 男友最愛",
+        highlight: true,
+        desc: "男友必逛朝聖點！整棟像精品飯店般好逛，滿滿日本限定款式、配色與聯名包，離調香工作室步行約 6 分鐘。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=PORTER+FLAGSHIP+STORE+Omotesando"
+      },
+      {
+        name: "🖤 TAMBURINS 青山旗艦店",
+        badge: "★ 個人愛店",
+        highlight: true,
+        desc: "私心必訪愛店！美術館等級的極簡空間，超好買護手霜、蛋形香水與空間香氛，離表參道站步行約 4 分鐘。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=TAMBURINS+Aoyama+Tokyo"
+      },
+      {
+        name: "🧪 Le Labo 青山店（東京限定 Gaiac 10）",
+        badge: "★ 重點必逛",
+        highlight: true,
+        desc: "表參道站 A4 出口步行 4 分！可試聞東京限定癒創木 Gaiac 10 並現場印製客製化姓名與旅行日期標籤。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=LE+LABO+Aoyama+Tokyo"
+      },
+      {
+        name: "🏺 Found MUJI 青山",
+        badge: "★ 特色必逛",
+        highlight: true,
+        desc: "就在 ann fragrance 隔壁走路 2 分鐘！全球少有的限定店型，專賣世界各地職人手作器皿與生活好物，超特別。",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Found+MUJI+Aoyama+Tokyo"
+      },
+      {
+        name: "🥐 15:00 線上候補：Chiikawa Bakery",
+        badge: "15:00 抽整理券",
+        desc: "東急 Plaza 表參道「Omokado」3F！15:00 開放線上抽零星釋出整理券，有抽到就步行 10–12 分回去買可愛角色麵包！",
+        mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJjVBFKQCNGGAR-h5Nbcf108s"
+      },
+      {
+        name: "🏛️ 順路推薦：Spiral Market・三宅一生青山・Prada 青山・Koffee Mameya",
+        badge: "順路推薦",
+        desc: "表參道站周邊步行 3–6 分的設計選物、名建築與職人手沖咖啡；16:15 可搭地鐵 1 站（2 分）或走貓街直達澀谷！",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Spiral+Market+Omotesando"
+      }
+    ]
   },
   {
     id: "shibuya-crossing",

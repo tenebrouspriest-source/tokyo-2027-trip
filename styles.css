@@ -1459,6 +1459,19 @@ body {
   padding: 8px 9px;
 }
 
+.candidate-item.is-highlight {
+  background: linear-gradient(180deg, #FFFDF2 0%, #FFF6DA 100%);
+  border: 2px solid #E2AD3B;
+  box-shadow: 0 2px 6px rgba(210, 148, 28, 0.14);
+}
+
+.candidate-score.is-highlight {
+  background: linear-gradient(180deg, #FFE48A, #F2B83B);
+  border-color: #B87B0E;
+  color: #5C3300;
+  font-weight: 700;
+}
+
 .candidate-head {
   display: flex;
   align-items: center;
