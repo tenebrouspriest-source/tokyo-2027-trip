@@ -881,7 +881,7 @@ window.TRIP_SPOTS = [
     icon: "🧪",
     category: "experience",
     booked: true,
-    photo: "assets/photos/omotesando-scent.webp",
+    photo: "assets/photos/ann-fragrance.webp",
     transit: "🚶 13:55 務必提前 5 分鐘抵達（表參道站步行約 5 分，神宮前 5-48-3 プロスパー青山 3F）",
     summary: "專屬於你們兩人的東京記憶香氣！在超有質感的 ann fragrance 表參道工作室裡，由調香師協助從數十種精選香調中自由搭配比例，親手調製出兩瓶 100ml 獨一無二的客製化香水，還能選瓶身顏色與印上專屬紀念標籤！",
     tips: "【已確認預約 2 名 · 100ml 方案】課程時間 14:00–15:00；請務必 13:55 前報到（遲到或未出席恕不退款，2027/01/22 14:00 前可免費取消）。",
