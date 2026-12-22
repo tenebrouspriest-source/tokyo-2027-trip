@@ -720,12 +720,13 @@ window.TRIP_SPOTS = [
     category: "shop",
     photo: "assets/photos/shinjuku-2chome.webp",
     transit: "🚶 吃完晚餐步行 3–5 分即達；23:00 返程搭丸之內線轉半藏門線（20 分 ¥209）或 JR 中央線快速 12 分直達神田（末班約 00:35）",
-    summary: "週五夜晚的新宿二丁目燈火閃爍、氣氛最棒！吃飽飯散步過來時間超從容：20:45 先逛質感滿滿的「check」同志書店（營業至 23:00），21:45 再走 2 分鐘去日本規模最大的「Lumiere」（週五一路開到隔天清晨 05:00！），兩個人可以慢慢挑、完全不用趕關門。",
-    tips: "兩間書店相距不到 2 分鐘腳程；回程從新宿搭 JR 中央線快速只要 12 分鐘就回神田，末班車約 00:35。",
+    summary: "週五夜晚的新宿二丁目燈火閃爍、氣氛最棒！吃飽飯散步過來時間超從容：20:45 先逛質感滿滿的「check」同志書店（營業至 23:00），21:45 再走 2 分鐘去日本規模最大的「Lumiere」（週五一路開到隔天清晨 05:00！），兩個人可以慢慢挑、完全不用趕關門。逛完別急著回家——散步約 8 分鐘到「TGI FRIDAYS 新宿歌舞伎町店」旁，在著名的歌舞伎町街頭 Live CCTV 鏡頭前揮手留念打卡！",
+    tips: "兩間書店相距不到 2 分鐘腳程；逛完順路去歌舞伎町 TGI FRIDAYS 旁找 CCTV 鏡頭合影留念（記得先開手機看直播對位 XD）；回程從新宿搭 JR 中央線快速只要 12 分鐘就回神田，末班車約 00:35。",
     mapUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ08mi2tyMGGARXKXl3VmHXjs",
     extraLinks: [
       { label: "📍 check 書店地圖", url: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ08mi2tyMGGARXKXl3VmHXjs" },
-      { label: "📍 Lumiere 書店地圖", url: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJq6oRttyMGGARva3xkKqAsJ8" }
+      { label: "📍 Lumiere 書店地圖", url: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJq6oRttyMGGARva3xkKqAsJ8" },
+      { label: "📹 歌舞伎町 CCTV 留念點（TGI FRIDAYS 旁）", url: "https://www.google.com/maps/place/TGI+FRIDAYS+%E6%96%B0%E5%AE%BF%E6%AD%8C%E8%88%9E%E4%BC%8E%E7%94%BA%E5%BA%97/@35.6925793,139.7022213,17z/data=!3m1!5s0x60188cd778d15629:0x4916ee1800d21a08!4m6!3m5!1s0x60188d6b38a317bb:0xd2717ef1bdb7d574!8m2!3d35.6941656!4d139.7009986" }
     ]
   },
 
